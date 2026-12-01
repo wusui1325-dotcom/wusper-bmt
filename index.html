@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>WUSPER BMT — 3D 羽毛球錦標賽</title>
-  <meta name="description" content="現代體育館風格 3D 羽毛球前端網頁遊戲 — 支援第一人稱、強化 AI 與線上 PvP 即時匹配" />
+  <meta name="description" content="現代體育館風格 3D 羽毛球前端網頁遊戲 — 支援第一人稱雙手持拍、精準物理 AI 與線上 PvP 即時匹配" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -746,7 +746,7 @@
       <div class="modal-hero">
         <span class="modal-kicker">WUSPER BADMINTON CHAMPIONSHIP</span>
         <h1>3D 羽毛球錦標賽</h1>
-        <p>高質感室內場館、全身動作細化、第一人稱持拍視角、強化戰術 AI 與即時線上 PvP。</p>
+        <p>高質感現代錦標賽場館、精準過網彈道物理、雙手第一人稱持拍視角與即時線上 PvP。</p>
       </div>
       <div class="modal-body">
         <div class="mode-tabs">
@@ -851,16 +851,15 @@
       const GRAVITY = 9.8;
       const AIR_DRAG = 0.215;
 
-      // Reinforced tactical AI profiles
       const DIFF_CONFIG = {
-        club:  { label: '業餘',   speed: 6.1, react: 0.19, error: 0.45, smashChance: 0.34, dashChance: 0.15, tactical: 0.45 },
-        pro:   { label: '專業',   speed: 7.9, react: 0.09, error: 0.16, smashChance: 0.68, dashChance: 0.55, tactical: 0.80 },
-        champ: { label: '錦標賽', speed: 9.2, react: 0.03, error: 0.05, smashChance: 0.88, dashChance: 0.90, tactical: 0.98 }
+        club:  { label: '業餘',   speed: 6.1, react: 0.19, error: 0.42, smashChance: 0.34, dashChance: 0.15, tactical: 0.45 },
+        pro:   { label: '專業',   speed: 7.9, react: 0.09, error: 0.15, smashChance: 0.68, dashChance: 0.55, tactical: 0.80 },
+        champ: { label: '錦標賽', speed: 9.2, react: 0.03, error: 0.04, smashChance: 0.88, dashChance: 0.90, tactical: 0.98 }
       };
 
       const CAM_MODES = [
         { id: 'standard',  label: '視角：標準',   pos: [0, 5.9, 13.6], look: [0, 1.0, -1.8] },
-        { id: 'first',     label: '視角：第一人稱', pos: [0, 1.72, 4.0], look: [0, 1.4, -5.0] },
+        { id: 'first',     label: '視角：第一人稱', pos: [0, 1.68, 4.0], look: [0, 1.4, -5.0] },
         { id: 'broadcast', label: '視角：轉播',   pos: [0, 9.2, 15.2], look: [0, 0.5, -0.6] },
         { id: 'dynamic',   label: '視角：動感',   pos: [0, 4.9, 12.4], look: [0, 1.2, -2.2] }
       ];
@@ -1003,10 +1002,10 @@
       // ============================================================
       const container = document.getElementById('game-container');
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0xd7e0eb);
-      scene.fog = new THREE.Fog(0xd7e0eb, 36, 82);
+      scene.background = new THREE.Color(0xd5dfe9);
+      scene.fog = new THREE.Fog(0xd5dfe9, 38, 86);
 
-      const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.08, 140);
+      const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.05, 145);
       const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(window.innerWidth, window.innerHeight);
@@ -1014,33 +1013,28 @@
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.outputEncoding = THREE.sRGBEncoding;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.08;
+      renderer.toneMappingExposure = 1.09;
       container.appendChild(renderer.domElement);
 
-      // Build procedural indoor stadium IBL environment map for realistic PBR reflections
       function createStadiumEnvMap() {
         const pmrem = new THREE.PMREMGenerator(renderer);
         pmrem.compileEquirectangularShader();
         const envScene = new THREE.Scene();
-        envScene.background = new THREE.Color(0xc8d4e3);
+        envScene.background = new THREE.Color(0xc5d2e2);
 
-        // Warm-white stadium ceiling light panels
         const lampMat = new THREE.MeshBasicMaterial({ color: 0xfffdf5 });
         for (let x = -6; x <= 6; x += 4) {
           for (let z = -8; z <= 8; z += 5) {
-            const p = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.2), lampMat);
-            p.position.set(x, 8, z);
-            p.rotation.x = Math.PI / 2;
+            const p = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.3), lampMat);
+            p.position.set(x, 8, z); p.rotation.x = Math.PI / 2;
             envScene.add(p);
           }
         }
-        // Subtle green court bounce below
         const floorBounce = new THREE.Mesh(
           new THREE.PlaneGeometry(24, 24),
-          new THREE.MeshBasicMaterial({ color: 0x266348 })
+          new THREE.MeshBasicMaterial({ color: 0x246247 })
         );
-        floorBounce.rotation.x = -Math.PI / 2;
-        floorBounce.position.y = -4;
+        floorBounce.rotation.x = -Math.PI / 2; floorBounce.position.y = -4;
         envScene.add(floorBounce);
 
         const rt = pmrem.fromScene(envScene, 0.04);
@@ -1049,12 +1043,11 @@
       }
       scene.environment = createStadiumEnvMap();
 
-      // Multi-point daylight indoor stadium lighting
-      const hemiLight = new THREE.HemisphereLight(0xffffff, 0x2a5a44, 0.78);
+      const hemiLight = new THREE.HemisphereLight(0xffffff, 0x2b5d46, 0.80);
       hemiLight.position.set(0, 26, 0);
       scene.add(hemiLight);
 
-      const keyLight = new THREE.DirectionalLight(0xfffcf2, 1.08);
+      const keyLight = new THREE.DirectionalLight(0xfffcf2, 1.12);
       keyLight.position.set(7.5, 20, 9.5);
       keyLight.castShadow = true;
       keyLight.shadow.mapSize.width = 2048;
@@ -1068,9 +1061,9 @@
       keyLight.shadow.bias = -0.00035;
       scene.add(keyLight);
 
-      const fillLight = new THREE.DirectionalLight(0xdcebff, 0.42);
-      fillLight.position.set(-10, 14, -12);
-      scene.add(fillLight);
+      const rimLight = new THREE.DirectionalLight(0xe4f0ff, 0.46);
+      rimLight.position.set(-10, 14, -12);
+      scene.add(rimLight);
 
       // ============================================================
       // 4. HIGH-RES PROCEDURAL PBR TEXTURES
@@ -1088,7 +1081,6 @@
             const shade = 200 + Math.floor(Math.random() * 24);
             ctx.fillStyle = `rgb(${shade}, ${shade - 21}, ${shade - 48})`;
             ctx.fillRect((x + offset) % 512, y, 127, plankH - 1);
-            // Wood grain streaks
             ctx.fillStyle = 'rgba(110, 76, 40, 0.06)';
             ctx.fillRect((x + offset) % 512, y + 6, 127, 3);
             ctx.fillRect((x + offset) % 512, y + 17, 127, 2);
@@ -1097,11 +1089,8 @@
           }
         }
         const tex = new THREE.CanvasTexture(c);
-        tex.wrapS = THREE.RepeatWrapping;
-        tex.wrapT = THREE.RepeatWrapping;
-        tex.repeat.set(12, 14);
-        tex.anisotropy = 8;
-        tex.encoding = THREE.sRGBEncoding;
+        tex.wrapS = THREE.RepeatWrapping; tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(12, 14); tex.anisotropy = 8; tex.encoding = THREE.sRGBEncoding;
         return tex;
       }
 
@@ -1114,18 +1103,16 @@
         ctx.fillStyle = '#176043';
         ctx.fillRect(0, 0, w, h);
 
-        // Fine tactile sports mat grain
         ctx.fillStyle = 'rgba(255,255,255,0.024)';
-        for (let i = 0; i < 11000; i++) ctx.fillRect(Math.random() * w, Math.random() * h, 2, 2);
+        for (let i = 0; i < 12000; i++) ctx.fillRect(Math.random() * w, Math.random() * h, 2, 2);
 
         const matW = 9.6, matL = 19.4;
         const pxX = m => (m / matW + 0.5) * w;
         const pxZ = m => (m / matL + 0.5) * h;
 
-        // Tournament green inner court with subtle center luminance gradient
         const grad = ctx.createRadialGradient(w / 2, h / 2, 80, w / 2, h / 2, 950);
-        grad.addColorStop(0, '#22835c');
-        grad.addColorStop(1, '#1b6d4c');
+        grad.addColorStop(0, '#22855e');
+        grad.addColorStop(1, '#1a6b4a');
         ctx.fillStyle = grad;
         ctx.fillRect(pxX(-COURT_W / 2), pxZ(-HALF_L), (COURT_W / matW) * w, (COURT_L / matL) * h);
 
@@ -1145,15 +1132,14 @@
         line(0, -HALF_L, 0, -2.35);
         line(0, 2.35, 0, HALF_L);
 
-        ctx.fillStyle = 'rgba(255,255,255,0.30)';
+        ctx.fillStyle = 'rgba(255,255,255,0.32)';
         ctx.font = '800 30px Inter, sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText('WUSPER OPEN · GRAND COURT', w / 2, pxZ(-HALF_L - 0.72));
         ctx.fillText('WUSPER OPEN · GRAND COURT', w / 2, pxZ(HALF_L + 0.90));
 
         const tex = new THREE.CanvasTexture(c);
-        tex.anisotropy = 8;
-        tex.encoding = THREE.sRGBEncoding;
+        tex.anisotropy = 8; tex.encoding = THREE.sRGBEncoding;
         return tex;
       }
 
@@ -1162,7 +1148,7 @@
         c.width = 256; c.height = 64;
         const ctx = c.getContext('2d');
         ctx.clearRect(0, 0, 256, 64);
-        ctx.strokeStyle = 'rgba(22, 32, 48, 0.86)';
+        ctx.strokeStyle = 'rgba(20, 30, 46, 0.88)';
         ctx.lineWidth = 2;
         for (let x = 0; x <= 256; x += 10) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 64); ctx.stroke(); }
         for (let y = 0; y <= 64; y += 10) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(256, y); ctx.stroke(); }
@@ -1187,12 +1173,29 @@
         return tex;
       }
 
+      function createBannerTexture(title, sub, bg, accent) {
+        const c = document.createElement('canvas');
+        c.width = 256; c.height = 512;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, 256, 512);
+        ctx.fillStyle = accent; ctx.fillRect(0, 0, 256, 28); ctx.fillRect(0, 484, 256, 28);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 40px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(title, 128, 220);
+        ctx.fillStyle = 'rgba(255,255,255,0.75)';
+        ctx.font = '700 22px Inter, sans-serif';
+        ctx.fillText(sub, 128, 280);
+        const tex = new THREE.CanvasTexture(c);
+        tex.encoding = THREE.sRGBEncoding;
+        return tex;
+      }
+
       function createJerseyTexture(baseHex, stripeHex, numText) {
         const c = document.createElement('canvas');
         c.width = 256; c.height = 256;
         const ctx = c.getContext('2d');
         ctx.fillStyle = baseHex; ctx.fillRect(0, 0, 256, 256);
-        // Dynamic diagonal athletic jersey stripe
         ctx.fillStyle = stripeHex;
         ctx.fillRect(0, 0, 256, 30);
         ctx.beginPath();
@@ -1212,7 +1215,7 @@
         c.width = 128; c.height = 128;
         const ctx = c.getContext('2d');
         ctx.clearRect(0, 0, 128, 128);
-        ctx.strokeStyle = 'rgba(255,255,255,0.78)';
+        ctx.strokeStyle = 'rgba(255,255,255,0.82)';
         ctx.lineWidth = 2;
         for (let i = 8; i < 128; i += 10) {
           ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 128); ctx.stroke();
@@ -1265,45 +1268,47 @@
       }
 
       // ============================================================
-      // 5. BUILD HIGH-DETAIL MODERN SPORTS ARENA
+      // 5. BUILD RICH MODERN CHAMPIONSHIP ARENA + CEILING VAULT
       // ============================================================
       const crowdMeshes = [];
       function buildArena() {
-        // Varnished maple outer floor with subtle realistic specular reflection
+        // Glossy varnished maple floor
         const outerFloor = new THREE.Mesh(
-          new THREE.PlaneGeometry(60, 70),
-          new THREE.MeshStandardMaterial({ map: createWoodFloorTexture(), roughness: 0.34, metalness: 0.08 })
+          new THREE.PlaneGeometry(62, 72),
+          new THREE.MeshStandardMaterial({ map: createWoodFloorTexture(), roughness: 0.30, metalness: 0.10 })
         );
         outerFloor.rotation.x = -Math.PI / 2;
         outerFloor.position.y = -0.025;
         outerFloor.receiveShadow = true;
         scene.add(outerFloor);
 
-        // Main tournament PVC court mat
+        // Tournament PVC court mat
         const courtMat = new THREE.Mesh(
           new THREE.BoxGeometry(9.6, 0.02, 19.4),
-          new THREE.MeshStandardMaterial({ map: createCourtTexture(), roughness: 0.66, metalness: 0.04 })
+          new THREE.MeshStandardMaterial({ map: createCourtTexture(), roughness: 0.62, metalness: 0.04 })
         );
         courtMat.position.y = -0.01;
         courtMat.receiveShadow = true;
         scene.add(courtMat);
 
-        // Net posts & weighted bases
-        const postMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.25, metalness: 0.75 });
+        // Net posts, weighted bases, net mesh, top tape, side tapes & center tension strap
+        const postMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.24, metalness: 0.78 });
+        const tapeMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.32 });
+
         [-COURT_W / 2 - 0.06, COURT_W / 2 + 0.06].forEach(x => {
           const post = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, NET_H + 0.03, 18), postMat);
-          post.position.set(x, (NET_H + 0.03) / 2, 0);
-          post.castShadow = true;
-          scene.add(post);
+          post.position.set(x, (NET_H + 0.03) / 2, 0); post.castShadow = true; scene.add(post);
 
-          const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.045, 16), new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.3, metalness: 0.4 }));
-          cap.position.set(x, NET_H + 0.03, 0);
-          scene.add(cap);
+          const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.045, 16), new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.28, metalness: 0.45 }));
+          cap.position.set(x, NET_H + 0.03, 0); scene.add(cap);
 
           const base = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.09, 0.46), postMat);
-          base.position.set(x > 0 ? x + 0.14 : x - 0.14, 0.045, 0);
-          base.castShadow = true; base.receiveShadow = true;
-          scene.add(base);
+          base.position.set(x > 0 ? x + 0.14 : x - 0.14, 0.045, 0); base.castShadow = true; base.receiveShadow = true; scene.add(base);
+
+          // Vertical white net side tape
+          const sideTape = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.80, 0.022), tapeMat);
+          sideTape.position.set(x > 0 ? x - 0.04 : x + 0.04, NET_H - 0.40, 0);
+          scene.add(sideTape);
         });
 
         const netH = 0.80;
@@ -1314,14 +1319,15 @@
         netMesh.position.set(0, NET_H - netH / 2, 0);
         scene.add(netMesh);
 
-        const topTape = new THREE.Mesh(
-          new THREE.BoxGeometry(COURT_W + 0.16, 0.08, 0.028),
-          new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.32 })
-        );
-        topTape.position.set(0, NET_H, 0);
-        topTape.castShadow = true;
-        scene.add(topTape);
+        const topTape = new THREE.Mesh(new THREE.BoxGeometry(COURT_W + 0.16, 0.08, 0.028), tapeMat);
+        topTape.position.set(0, NET_H, 0); topTape.castShadow = true; scene.add(topTape);
 
+        // Authentic white center tension strap
+        const centerStrap = new THREE.Mesh(new THREE.BoxGeometry(0.04, NET_H, 0.032), tapeMat);
+        centerStrap.position.set(0, NET_H / 2, 0);
+        scene.add(centerStrap);
+
+        // Perimeter boards
         const boardBackTex = createBoardTexture('WUSPER OPEN   ·   BADMINTON CHAMPIONSHIP   ·   GRAND COURT', '#132238', '#ffffff', '#157347');
         const boardSideTex = createBoardTexture('WUSPER BMT PRO   ·   OFFICIAL TOURNAMENT ARENA', '#ffffff', '#132238', '#d97706');
 
@@ -1329,48 +1335,53 @@
           new THREE.BoxGeometry(19.0, 0.96, 0.20),
           new THREE.MeshStandardMaterial({ map: boardBackTex, roughness: 0.42 })
         );
-        backBoard.position.set(0, 0.48, -12.0);
-        backBoard.castShadow = true; backBoard.receiveShadow = true;
-        scene.add(backBoard);
+        backBoard.position.set(0, 0.48, -12.0); backBoard.castShadow = true; backBoard.receiveShadow = true; scene.add(backBoard);
 
         [-8.4, 8.4].forEach(x => {
           const sideBoard = new THREE.Mesh(
             new THREE.BoxGeometry(0.20, 0.88, 23.2),
             new THREE.MeshStandardMaterial({ map: boardSideTex, roughness: 0.42 })
           );
-          sideBoard.position.set(x, 0.44, 0);
-          sideBoard.castShadow = true; sideBoard.receiveShadow = true;
-          scene.add(sideBoard);
+          sideBoard.position.set(x, 0.44, 0); sideBoard.castShadow = true; sideBoard.receiveShadow = true; scene.add(sideBoard);
         });
 
-        // Arena Wall Scoreboard + Architectural Wooden Acoustic Wall Slats
+        // Arena Back Wall + Acoustic Wooden Slats + Championship Rafter Banners
         const backWall = new THREE.Mesh(
-          new THREE.PlaneGeometry(42, 16),
-          new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.8 })
+          new THREE.PlaneGeometry(46, 17),
+          new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.82 })
         );
-        backWall.position.set(0, 8, -21.2);
+        backWall.position.set(0, 8.2, -21.2);
         scene.add(backWall);
 
         const slatMat = new THREE.MeshStandardMaterial({ color: 0xb68d68, roughness: 0.68 });
-        for (let sx = -16; sx <= 16; sx += 1.6) {
-          const slat = new THREE.Mesh(new THREE.BoxGeometry(0.22, 13, 0.14), slatMat);
-          slat.position.set(sx, 7.2, -21.05);
-          scene.add(slat);
+        for (let sx = -18; sx <= 18; sx += 1.6) {
+          const slat = new THREE.Mesh(new THREE.BoxGeometry(0.22, 13.5, 0.14), slatMat);
+          slat.position.set(sx, 7.2, -21.05); scene.add(slat);
         }
+
+        // Hanging Championship Banners
+        const banner1 = createBannerTexture('WUSPER', 'OPEN 2026', '#132238', '#157347');
+        const banner2 = createBannerTexture('BMT PRO', 'GRAND ARENA', '#155e43', '#d97706');
+        [[-10.5, banner1], [10.5, banner2]].forEach(([bx, tex]) => {
+          const b = new THREE.Mesh(
+            new THREE.PlaneGeometry(2.1, 4.2),
+            new THREE.MeshStandardMaterial({ map: tex, roughness: 0.65, side: THREE.DoubleSide })
+          );
+          b.position.set(bx, 9.2, -18.2);
+          scene.add(b);
+        });
 
         const wallSbFrame = new THREE.Mesh(
           new THREE.BoxGeometry(10.2, 2.6, 0.28),
-          new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4, metalness: 0.4 })
+          new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.38, metalness: 0.45 })
         );
-        wallSbFrame.position.set(0, 7.3, -19.8);
-        scene.add(wallSbFrame);
+        wallSbFrame.position.set(0, 7.3, -19.8); scene.add(wallSbFrame);
 
         const wallSbFace = new THREE.Mesh(
           new THREE.PlaneGeometry(9.8, 2.35),
           new THREE.MeshBasicMaterial({ map: wallSbTex })
         );
-        wallSbFace.position.set(0, 7.3, -19.65);
-        scene.add(wallSbFace);
+        wallSbFace.position.set(0, 7.3, -19.65); scene.add(wallSbFace);
         updateArenaScoreboard(0, 0, 0, 0, 0, 'PLAYER', 'AI');
 
         // Tiered Spectator Stands & Crowd
@@ -1380,22 +1391,17 @@
           const y = 0.65 + row * 0.76;
           const zBack = -13.6 - row * 1.18;
           const tier = new THREE.Mesh(new THREE.BoxGeometry(28, 0.66, 1.08), standMat);
-          tier.position.set(0, y, zBack);
-          tier.receiveShadow = true;
-          scene.add(tier);
+          tier.position.set(0, y, zBack); tier.receiveShadow = true; scene.add(tier);
 
           for (let s = -12.5; s <= 12.5; s += 1.05) {
             if (Math.random() > 0.72) continue;
             const col = seatColors[(Math.abs(Math.round(s * 2)) + row) % seatColors.length];
             const spec = new THREE.Group();
             spec.position.set(s, y + 0.52, zBack + 0.14);
-            const torso = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.44, 0.28), new THREE.MeshStandardMaterial({ color: col, roughness: 0.7 }));
-            spec.add(torso);
+            spec.add(new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.44, 0.28), new THREE.MeshStandardMaterial({ color: col, roughness: 0.7 })));
             const head = new THREE.Mesh(new THREE.SphereGeometry(0.13, 8, 8), new THREE.MeshStandardMaterial({ color: 0xe8be9e, roughness: 0.7 }));
-            head.position.y = 0.34;
-            spec.add(head);
-            spec.userData.baseY = y + 0.52;
-            spec.userData.phase = Math.random() * Math.PI * 2;
+            head.position.y = 0.34; spec.add(head);
+            spec.userData.baseY = y + 0.52; spec.userData.phase = Math.random() * Math.PI * 2;
             scene.add(spec);
             crowdMeshes.push(spec);
           }
@@ -1403,12 +1409,11 @@
           [-1, 1].forEach(side => {
             const sideTier = new THREE.Mesh(new THREE.BoxGeometry(1.08, 0.66, 27), standMat);
             sideTier.position.set(side * (10.4 + row * 1.18), y, 0);
-            sideTier.receiveShadow = true;
-            scene.add(sideTier);
+            sideTier.receiveShadow = true; scene.add(sideTier);
           });
         }
 
-        // Umpire High Chair
+        // Umpire Chair + Shuttlecock Tube Stand
         const chairGroup = new THREE.Group();
         const frameMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.28, metalness: 0.65 });
         const seatMat = new THREE.MeshStandardMaterial({ color: 0x132238, roughness: 0.55 });
@@ -1423,30 +1428,31 @@
         chairGroup.position.set(-5.3, 0, 0);
         scene.add(chairGroup);
 
-        // Overhead Timber + Steel Roof Trusses & Soft Daylight Beams
+        // Stadium Architectural Ceiling Canopy (looks great when looking up in First-Person!)
+        const ceilingDeck = new THREE.Mesh(
+          new THREE.PlaneGeometry(46, 54),
+          new THREE.MeshStandardMaterial({ color: 0xdbe4ef, roughness: 0.85, side: THREE.DoubleSide })
+        );
+        ceilingDeck.rotation.x = Math.PI / 2;
+        ceilingDeck.position.set(0, 14.2, -2);
+        scene.add(ceilingDeck);
+
         const trussMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.35, metalness: 0.65 });
-        const timberMat = new THREE.MeshStandardMaterial({ color: 0xb08968, roughness: 0.72 });
+        const timberMat = new THREE.MeshStandardMaterial({ color: 0xb08968, roughness: 0.70 });
         const panelMat = new THREE.MeshBasicMaterial({ color: 0xfffef8 });
         const beamMat = new THREE.MeshBasicMaterial({
-          color: 0xfffcf0,
-          transparent: true,
-          opacity: 0.032,
-          depthWrite: false,
-          side: THREE.DoubleSide
+          color: 0xfffcf0, transparent: true, opacity: 0.028, depthWrite: false, side: THREE.DoubleSide
         });
         [-10, -3.5, 3.5, 10].forEach(z => {
-          const beam = new THREE.Mesh(new THREE.BoxGeometry(27, 0.32, 0.32), trussMat);
+          const beam = new THREE.Mesh(new THREE.BoxGeometry(28, 0.34, 0.34), trussMat);
           beam.position.set(0, 13.0, z); scene.add(beam);
-          const baffle = new THREE.Mesh(new THREE.BoxGeometry(25, 0.16, 0.60), timberMat);
-          baffle.position.set(0, 13.35, z); scene.add(baffle);
+          const baffle = new THREE.Mesh(new THREE.BoxGeometry(26, 0.16, 0.64), timberMat);
+          baffle.position.set(0, 13.45, z); scene.add(baffle);
           [-5.4, 5.4].forEach(x => {
             const lightPanel = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.1, 1.0), panelMat);
             lightPanel.position.set(x, 12.75, z); scene.add(lightPanel);
-
-            // Soft natural daylight cone
             const shaft = new THREE.Mesh(new THREE.ConeGeometry(4.2, 11.5, 16, 1, true), beamMat);
-            shaft.position.set(x, 7.0, z);
-            scene.add(shaft);
+            shaft.position.set(x, 7.0, z); scene.add(shaft);
           });
         });
       }
@@ -1454,7 +1460,7 @@
       buildArena();
 
       // ============================================================
-      // 6. 3D SHUTTLECOCK & SUBTLE IMPACT RIPPLE
+      // 6. 3D SHUTTLECOCK & FLOOR IMPACT RIPPLE
       // ============================================================
       function createShuttlecock() {
         const group = new THREE.Group();
@@ -1499,6 +1505,21 @@
       shuttleShadow.position.y = 0.014;
       scene.add(shuttleShadow);
 
+      // Purely visual court impact ripple on bounce (not a predictor)
+      const impactRipple = new THREE.Mesh(
+        new THREE.RingGeometry(0.08, 0.15, 28),
+        new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false })
+      );
+      impactRipple.rotation.x = -Math.PI / 2;
+      impactRipple.position.y = 0.016;
+      scene.add(impactRipple);
+      let rippleTimer = 0;
+
+      function spawnImpactRipple(x, z) {
+        impactRipple.position.set(x, 0.016, z);
+        rippleTimer = 0.45;
+      }
+
       const trailPoints = [];
       const TRAIL_LEN = 14;
       for (let i = 0; i < TRAIL_LEN; i++) {
@@ -1513,7 +1534,7 @@
       const trailHistory = [];
 
       // ============================================================
-      // 7. HIGH-DETAIL 3D RACKET BUILDER & ARTICULATED ATHLETES
+      // 7. DETAILED RACKET, DUAL-HAND FIRST-PERSON RIG & ATHLETES
       // ============================================================
       function buildDetailedRacket(accentHex) {
         const racket = new THREE.Group();
@@ -1555,33 +1576,70 @@
 
         const strings = new THREE.Mesh(
           new THREE.CircleGeometry(0.14, 24),
-          new THREE.MeshBasicMaterial({ map: stringBedTex, transparent: true, opacity: 0.68, side: THREE.DoubleSide })
+          new THREE.MeshBasicMaterial({ map: stringBedTex, transparent: true, opacity: 0.72, side: THREE.DoubleSide })
         );
         strings.scale.set(0.86, 1.16, 1); strings.position.y = 0.73; racket.add(strings);
 
         return racket;
       }
 
-      // First-Person Racket View-Model (attached to camera in FP mode!)
-      const fpRacketGroup = new THREE.Group();
-      const fpArmMesh = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.042, 0.048, 0.34, 12),
-        new THREE.MeshStandardMaterial({ color: 0xefc19a, roughness: 0.6 })
-      );
-      fpArmMesh.position.set(0, -0.16, 0);
-      fpRacketGroup.add(fpArmMesh);
-      const fpWrist = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.045, 0.045, 0.06, 12),
-        new THREE.MeshStandardMaterial({ color: 0x157347, roughness: 0.45 })
-      );
-      fpWrist.position.set(0, -0.02, 0);
-      fpRacketGroup.add(fpWrist);
+      // Detailed Dual-Hand First-Person View-Model (Right Hand + Grip Fingers + Left Balancing Hand)
+      const fpRig = new THREE.Group();
+      const fpSkinMat = new THREE.MeshStandardMaterial({ color: 0xefc19a, roughness: 0.56 });
+      const fpBandMat = new THREE.MeshStandardMaterial({ color: 0x157347, roughness: 0.45 });
+      const fpSleeveMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.55 });
+
+      // Right hand + forearm + detailed grip fingers + racket
+      const fpRightHand = new THREE.Group();
+      const fpRFore = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.044, 0.36, 14), fpSkinMat);
+      fpRFore.position.set(0, -0.22, 0.02); fpRFore.rotation.x = 0.14; fpRightHand.add(fpRFore);
+      const fpRSleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.054, 0.14, 14), fpSleeveMat);
+      fpRSleeve.position.set(0, -0.39, 0.04); fpRightHand.add(fpRSleeve);
+      const fpRWrist = new THREE.Mesh(new THREE.CylinderGeometry(0.040, 0.040, 0.065, 14), fpBandMat);
+      fpRWrist.position.set(0, -0.055, 0.005); fpRightHand.add(fpRWrist);
+
+      // Palm & wrapped fingers gripping handle
+      const fpRPalm = new THREE.Mesh(new THREE.BoxGeometry(0.068, 0.088, 0.048), fpSkinMat);
+      fpRPalm.position.set(0.006, 0.035, 0.008); fpRightHand.add(fpRPalm);
+      const fpRThumb = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.014, 0.062, 10), fpSkinMat);
+      fpRThumb.position.set(-0.028, 0.065, -0.018); fpRThumb.rotation.z = -0.35; fpRThumb.rotation.x = 0.25; fpRightHand.add(fpRThumb);
+      for (let f = 0; f < 4; f++) {
+        const finger = new THREE.Mesh(new THREE.CylinderGeometry(0.010, 0.011, 0.056, 8), fpSkinMat);
+        finger.position.set(0.016, 0.015 + f * 0.022, -0.022);
+        finger.rotation.z = Math.PI / 2;
+        fpRightHand.add(finger);
+      }
+
       const fpRacket = buildDetailedRacket(0x157347);
-      fpRacket.position.set(0, 0.02, 0);
-      fpRacketGroup.add(fpRacket);
-      fpRacketGroup.visible = false;
-      camera.add(fpRacketGroup);
+      fpRacket.position.set(0, -0.02, -0.005);
+      fpRightHand.add(fpRacket);
+      fpRig.add(fpRightHand);
+
+      // Left balancing hand + forearm (also holds shuttle on serve!)
+      const fpLeftHand = new THREE.Group();
+      const fpLFore = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.043, 0.36, 14), fpSkinMat);
+      fpLFore.position.set(0, -0.22, 0.02); fpLFore.rotation.x = 0.15; fpLeftHand.add(fpLFore);
+      const fpLSleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.047, 0.053, 0.14, 14), fpSleeveMat);
+      fpLSleeve.position.set(0, -0.39, 0.04); fpLeftHand.add(fpLSleeve);
+      const fpLPalm = new THREE.Mesh(new THREE.BoxGeometry(0.065, 0.082, 0.036), fpSkinMat);
+      fpLPalm.position.set(0, 0.02, 0); fpLeftHand.add(fpLPalm);
+      for (let f = 0; f < 4; f++) {
+        const lf = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.010, 0.052, 8), fpSkinMat);
+        lf.position.set(-0.022 + f * 0.015, 0.078, -0.008);
+        lf.rotation.x = -0.25;
+        fpLeftHand.add(lf);
+      }
+      fpRig.add(fpLeftHand);
+
+      fpRig.visible = false;
+      camera.add(fpRig);
       scene.add(camera);
+
+      // Smoothly tracked FP hand state
+      const fpState = {
+        rx: 0.36, ry: -0.34, rz: -0.56, rRotX: -0.35, rRotY: -0.22, rRotZ: 0.24,
+        lx: -0.44, ly: -0.46, lz: -0.58, lRotX: -0.45, lRotY: 0.35, lRotZ: -0.30
+      };
 
       function createPlayer(jerseyHex, stripeHex, shortsHex, accentHex, numberText, isPlayer) {
         const root = new THREE.Group();
@@ -1595,7 +1653,6 @@
         const hairMat = new THREE.MeshStandardMaterial({ color: isPlayer ? 0x1e293b : 0x261d18, roughness: 0.75 });
         const eyeMat  = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.2 });
 
-        // Soft contact shadow under athlete
         const contactShadow = new THREE.Mesh(
           new THREE.CircleGeometry(0.42, 24),
           new THREE.MeshBasicMaterial({ color: 0x071a11, transparent: true, opacity: 0.28, depthWrite: false })
@@ -1607,33 +1664,21 @@
         function makeLeg(xOff) {
           const hip = new THREE.Group();
           hip.position.set(xOff, 0.80, 0);
-
-          const hipJoint = new THREE.Mesh(new THREE.SphereGeometry(0.088, 12, 12), shortsMat);
-          hip.add(hipJoint);
-
+          hip.add(new THREE.Mesh(new THREE.SphereGeometry(0.088, 12, 12), shortsMat));
           const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.090, 0.072, 0.37, 14), shortsMat);
           thigh.position.y = -0.185; thigh.castShadow = true; hip.add(thigh);
 
           const knee = new THREE.Group();
           knee.position.set(0, -0.37, 0); hip.add(knee);
-
-          const kneeCap = new THREE.Mesh(new THREE.SphereGeometry(0.064, 10, 10), skinMat);
-          knee.add(kneeCap);
-
+          knee.add(new THREE.Mesh(new THREE.SphereGeometry(0.064, 10, 10), skinMat));
           const calf = new THREE.Mesh(new THREE.CylinderGeometry(0.066, 0.048, 0.33, 14), skinMat);
           calf.position.y = -0.165; calf.castShadow = true; knee.add(calf);
-
           const sock = new THREE.Mesh(new THREE.CylinderGeometry(0.054, 0.049, 0.11, 12), sockMat);
           sock.position.y = -0.33; knee.add(sock);
-
           const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.138, 0.088, 0.28), shoeMat);
           shoe.position.set(0, -0.39, isPlayer ? -0.05 : 0.05); shoe.castShadow = true; knee.add(shoe);
-
           const toeCap = new THREE.Mesh(new THREE.SphereGeometry(0.068, 10, 8), accentMat);
-          toeCap.scale.set(1.0, 0.58, 1.1);
-          toeCap.position.set(0, -0.40, isPlayer ? -0.16 : 0.16);
-          knee.add(toeCap);
-
+          toeCap.scale.set(1.0, 0.58, 1.1); toeCap.position.set(0, -0.40, isPlayer ? -0.16 : 0.16); knee.add(toeCap);
           const sole = new THREE.Mesh(new THREE.BoxGeometry(0.145, 0.026, 0.29), soleMat);
           sole.position.set(0, -0.425, isPlayer ? -0.05 : 0.05); knee.add(sole);
 
@@ -1651,21 +1696,17 @@
         const pelvis = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.215, 0.21, 16), shortsMat);
         pelvis.position.y = 0.08; pelvis.castShadow = true; body.add(pelvis);
 
-        // Sculpted athletic V-taper torso
         const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.255, 0.185, 0.57, 18), jerseyMat);
         torso.position.y = 0.465; torso.rotation.y = isPlayer ? Math.PI : 0; torso.castShadow = true; body.add(torso);
 
-        // Athletic shoulder deltoid caps
         [-0.255, 0.255].forEach(sx => {
           const delt = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 12), accentMat);
-          delt.position.set(sx, 0.69, 0);
-          body.add(delt);
+          delt.position.set(sx, 0.69, 0); body.add(delt);
         });
 
         const collar = new THREE.Mesh(new THREE.TorusGeometry(0.102, 0.022, 8, 18), accentMat);
         collar.rotation.x = Math.PI / 2; collar.position.y = 0.745; body.add(collar);
 
-        // Neck & Detailed Sculpted Head
         const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.060, 0.072, 0.13, 12), skinMat);
         neck.position.y = 0.80; body.add(neck);
 
@@ -1676,19 +1717,16 @@
         const head = new THREE.Mesh(new THREE.SphereGeometry(0.158, 22, 20), skinMat);
         head.scale.set(0.95, 1.06, 0.98); head.castShadow = true; headGroup.add(head);
 
-        // Ears
         [-0.15, 0.15].forEach(ex => {
           const ear = new THREE.Mesh(new THREE.SphereGeometry(0.028, 8, 8), skinMat);
           ear.position.set(ex, 0.0, 0); headGroup.add(ear);
         });
 
-        // Subtle facial features facing forward (-Z in player local space)
-        const faceDir = -1;
         [-0.052, 0.052].forEach(ex => {
           const eye = new THREE.Mesh(new THREE.SphereGeometry(0.015, 8, 8), eyeMat);
-          eye.position.set(ex, 0.015, faceDir * 0.142); headGroup.add(eye);
+          eye.position.set(ex, 0.015, -0.142); headGroup.add(eye);
           const brow = new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.008, 0.012), hairMat);
-          brow.position.set(ex, 0.044, faceDir * 0.144); headGroup.add(brow);
+          brow.position.set(ex, 0.044, -0.144); headGroup.add(brow);
         });
 
         const hair = new THREE.Mesh(new THREE.SphereGeometry(0.165, 20, 16, 0, Math.PI * 2, 0, Math.PI * 0.56), hairMat);
@@ -1697,14 +1735,12 @@
         const headband = new THREE.Mesh(new THREE.TorusGeometry(0.156, 0.018, 8, 24), accentMat);
         headband.rotation.x = Math.PI / 2 - 0.10; headband.position.set(0, 0.045, 0); headGroup.add(headband);
 
-        // Articulated Left Arm (Shoulder + Elbow + Forearm + Hand)
         const leftArm = new THREE.Group();
         leftArm.position.set(-0.30, 0.69, 0);
         const lSleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.070, 0.062, 0.16, 12), accentMat);
         lSleeve.position.y = -0.06; leftArm.add(lSleeve);
         const lUpper = new THREE.Mesh(new THREE.CylinderGeometry(0.054, 0.048, 0.25, 12), skinMat);
         lUpper.position.y = -0.19; lUpper.castShadow = true; leftArm.add(lUpper);
-
         const leftElbow = new THREE.Group();
         leftElbow.position.set(0, -0.31, 0); leftArm.add(leftElbow);
         const lFore = new THREE.Mesh(new THREE.CylinderGeometry(0.046, 0.038, 0.23, 12), skinMat);
@@ -1713,14 +1749,12 @@
         lHand.position.y = -0.23; leftElbow.add(lHand);
         body.add(leftArm);
 
-        // Articulated Right Arm (Shoulder + Elbow + Forearm + Wrist + Detailed Racket)
         const rightArm = new THREE.Group();
         rightArm.position.set(0.30, 0.69, 0);
         const rSleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.070, 0.062, 0.16, 12), accentMat);
         rSleeve.position.y = -0.06; rightArm.add(rSleeve);
         const rUpper = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.050, 0.26, 12), skinMat);
         rUpper.position.y = -0.20; rUpper.castShadow = true; rightArm.add(rUpper);
-
         const rightElbow = new THREE.Group();
         rightElbow.position.set(0, -0.32, 0); rightArm.add(rightElbow);
         const rFore = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.040, 0.24, 12), skinMat);
@@ -1753,7 +1787,76 @@
       const ai     = createPlayer('#1d4ed8', '#d97706', 0x0f172a, 0xd97706, '07', false);
 
       // ============================================================
-      // 8. GAME STATE, ANTI-SPAM & PVP NETWORKING
+      // 8. EXACT SIMULATED BALLISTIC SOLVER (FIXES AI NET FAULTS!)
+      // ============================================================
+      function simulateArc(x0, y0, z0, vx0, vy0, vz0) {
+        let x = x0, y = y0, z = z0;
+        let vx = vx0, vy = vy0, vz = vz0;
+        let yAtNet = null;
+        const dt = 0.022;
+        for (let i = 0; i < 190; i++) {
+          const prevZ = z;
+          const prevY = y;
+          const spd = Math.hypot(vx, vy, vz);
+          const dragAcc = AIR_DRAG * (0.45 + 0.052 * spd);
+          vx -= vx * dragAcc * dt;
+          vy -= (GRAVITY + vy * dragAcc) * dt;
+          vz -= vz * dragAcc * dt;
+          x += vx * dt; y += vy * dt; z += vz * dt;
+          if (yAtNet === null && ((prevZ > 0 && z <= 0) || (prevZ < 0 && z >= 0))) {
+            const frac = Math.abs(prevZ) / Math.max(0.0001, Math.abs(prevZ - z));
+            yAtNet = prevY + (y - prevY) * frac;
+          }
+          if (y <= 0.08) return { x, z, yAtNet, t: i * dt };
+        }
+        return { x, z, yAtNet, t: 4.0 };
+      }
+
+      // Solves launch velocity using exact non-linear drag simulation & guarantees net clearance!
+      function solveSafeShot(x0, y0, z0, tx, tz, flightTime, minNetClearance) {
+        const approxDrag = AIR_DRAG * 1.32;
+        const factor = (1 - Math.exp(-approxDrag * flightTime)) / approxDrag;
+        let vx = (tx - x0) / factor;
+        let vz = (tz - z0) / factor;
+        let vy = (0.08 - y0 + (GRAVITY / approxDrag) * (flightTime - factor)) / factor;
+
+        const targetNetY = NET_H + (minNetClearance !== undefined ? minNetClearance : 0.22);
+
+        for (let iter = 0; iter < 6; iter++) {
+          const sim = simulateArc(x0, y0, z0, vx, vy, vz);
+          // 1. Ensure shuttle cleanly clears the net tape
+          if (sim.yAtNet === null) {
+            // Fell short before reaching net -> boost forward & upward
+            vz *= 1.18;
+            vy += 1.4;
+            continue;
+          }
+          if (sim.yAtNet < targetNetY) {
+            const deficit = targetNetY - sim.yAtNet;
+            vy += Math.max(0.45, deficit * 2.2);
+            // Slightly trim horizontal speed when lifting higher so it doesn't sail long
+            vz *= 0.96;
+            continue;
+          }
+          // 2. Refine horizontal landing accuracy toward (tx, tz)
+          const errZ = tz - sim.z;
+          const errX = tx - sim.x;
+          if (Math.abs(errZ) < 0.22 && Math.abs(errX) < 0.22) break;
+          const tSafe = Math.max(0.35, sim.t);
+          vx += (errX / tSafe) * 0.65;
+          vz += (errZ / tSafe) * 0.65;
+        }
+        return { vx, vy, vz };
+      }
+
+      function predictLanding() {
+        const s = state.shuttle;
+        const sim = simulateArc(s.x, s.y, s.z, s.vx, s.vy, s.vz);
+        return { x: sim.x, z: sim.z, t: sim.t };
+      }
+
+      // ============================================================
+      // 9. GAME STATE, ANTI-SPAM & PVP NETWORKING
       // ============================================================
       const state = {
         mode: 'menu',
@@ -1792,7 +1895,6 @@
       const keys = {};
       const joy = { active: false, dx: 0, dz: 0, id: null, originX: 0, originY: 0 };
 
-      // UI Elements
       const elPtsP = document.getElementById('pts-player');
       const elPtsA = document.getElementById('pts-ai');
       const elSetsP = document.getElementById('sets-player');
@@ -1851,32 +1953,6 @@
         );
       }
 
-      function solveBallistic(x0, y0, z0, tx, tz, flightTime, drag) {
-        const factor = (1 - Math.exp(-drag * flightTime)) / drag;
-        const vx = (tx - x0) / factor;
-        const vz = (tz - z0) / factor;
-        const gTerm = (GRAVITY / drag) * (flightTime - factor);
-        const vy = (0.08 - y0 + gTerm) / factor;
-        return { vx, vy, vz };
-      }
-
-      function predictLanding() {
-        const s = state.shuttle;
-        let x = s.x, y = s.y, z = s.z;
-        let vx = s.vx, vy = s.vy, vz = s.vz;
-        const dt = 0.02;
-        for (let i = 0; i < 180; i++) {
-          const spd = Math.hypot(vx, vy, vz);
-          const dragAcc = AIR_DRAG * (0.45 + 0.052 * spd);
-          vx -= vx * dragAcc * dt;
-          vy -= (GRAVITY + vy * dragAcc) * dt;
-          vz -= vz * dragAcc * dt;
-          x += vx * dt; y += vy * dt; z += vz * dt;
-          if (y <= 0.12) return { x, z, t: i * dt };
-        }
-        return { x, z, t: 3.2 };
-      }
-
       function setupServe() {
         state.mode = 'serve';
         state.rallyCount = 0;
@@ -1914,7 +1990,10 @@
       function positionShuttleForServe() {
         const s = state.shuttle;
         if (state.server === 'player') {
-          s.x = player.x + 0.28; s.y = 1.15; s.z = player.z - 0.38;
+          const isFP = CAM_MODES[state.camIndex].id === 'first';
+          s.x = player.x + (isFP ? -0.14 : 0.28);
+          s.y = isFP ? 1.30 : 1.15;
+          s.z = player.z - (isFP ? 0.58 : 0.38);
         } else {
           s.x = ai.x - 0.28; s.y = 1.15; s.z = ai.z + 0.38;
         }
@@ -1951,14 +2030,13 @@
 
         let tx = isPlayer ? (rightSide ? -1.55 : 1.55) : (rightSide ? 1.55 : -1.55);
         tx += (Math.random() - 0.5) * 0.65;
-        // AI mixes short low serves & high deep flick serves on Pro/Champ!
-        const isShortServe = !isPlayer && Math.random() < (DIFF_CONFIG[state.difficulty].tactical * 0.5);
+        const isShortServe = !isPlayer && Math.random() < (DIFF_CONFIG[state.difficulty].tactical * 0.45);
         const tz = isPlayer
           ? (-4.5 - Math.random() * 1.6)
-          : (isShortServe ? (2.6 + Math.random() * 0.8) : (4.8 + Math.random() * 1.8));
-        const fTime = isShortServe ? 0.96 : 1.38;
+          : (isShortServe ? (2.7 + Math.random() * 0.8) : (4.8 + Math.random() * 1.8));
+        const fTime = isShortServe ? 1.02 : 1.42;
 
-        const vel = solveBallistic(s.x, s.y, s.z, tx, tz, fTime, AIR_DRAG * 1.12);
+        const vel = solveSafeShot(s.x, s.y, s.z, tx, tz, fTime, isShortServe ? 0.24 : 0.65);
         s.vx = vel.vx; s.vy = vel.vy; s.vz = vel.vz;
         s.active = true; s.fastTrail = false; s.spin = 0;
 
@@ -2030,9 +2108,9 @@
         const dx = s.x - player.x;
         const dz = s.z - player.z;
         const distXZ = Math.hypot(dx, dz);
-        const reach = player.dashTimer > 0 ? 2.24 : 1.88;
+        const reach = player.dashTimer > 0 ? 2.28 : 1.92;
 
-        if (state.lastHitter === 'player' || distXZ > reach || s.y > 3.45 || s.z < 0.05) {
+        if (state.lastHitter === 'player' || distXZ > reach || s.y > 3.55 || s.z < 0.05) {
           triggerSwing(player, shotType, 0.30);
           player.spamHeat = Math.min(100, player.spamHeat + 36);
           if (player.spamHeat >= 65) {
@@ -2058,46 +2136,49 @@
         tx += penaltyScatter;
         if (!isOverheated) tx = Math.max(-HALF_W + 0.22, Math.min(HALF_W - 0.22, tx));
 
-        let tz, flightTime;
+        let tz, flightTime, netClear;
         let actualType = shotType;
         let spinVal = 0;
 
         if (shotType === 'smash' && s.y < 1.55) actualType = 'drive';
 
         if (actualType === 'smash') {
-          tz = -3.2 - Math.random() * 3.0;
-          flightTime = isOverheated ? 0.82 : 0.48;
+          tz = -3.4 - Math.random() * 2.9;
+          flightTime = isOverheated ? 0.85 : 0.48;
+          netClear = isOverheated ? -0.15 : 0.16;
           player.vy = isOverheated ? 2.1 : 4.3;
           if (!isOverheated) state.stats.smashes++;
         } else if (actualType === 'drive') {
           tz = -5.2 - Math.random() * 1.8;
-          flightTime = isOverheated ? 0.92 : 0.68;
+          flightTime = isOverheated ? 0.94 : 0.68;
+          netClear = 0.18;
         } else if (actualType === 'flick') {
           tz = -6.2 - Math.random() * 1.5;
-          flightTime = 0.80;
+          flightTime = 0.84;
+          netClear = 0.42;
           if (aimDir === 0) tx = (ai.x > 0 ? -2.75 : 2.75) + penaltyScatter;
         } else if (actualType === 'net') {
-          tz = -0.65 - Math.random() * 0.65;
-          flightTime = 0.66;
+          tz = -0.85 - Math.random() * 0.65;
+          flightTime = 0.72;
+          netClear = 0.14;
           spinVal = 18;
         } else if (actualType === 'drop') {
-          tz = -1.45 - Math.random() * 1.45;
-          flightTime = s.y > 1.9 ? 0.92 : 0.80;
+          tz = -1.65 - Math.random() * 1.45;
+          flightTime = s.y > 1.9 ? 0.94 : 0.84;
+          netClear = 0.22;
         } else if (actualType === 'lift') {
           tz = -7.0 - Math.random() * 1.05;
-          flightTime = 1.82;
+          flightTime = 1.84;
+          netClear = 1.65;
         } else {
           tz = -6.1 - Math.random() * 1.55;
-          flightTime = 1.52;
+          flightTime = 1.54;
+          netClear = 1.15;
         }
 
         if (isOverheated) tz -= Math.random() * 1.45;
 
-        const vel = solveBallistic(s.x, s.y, s.z, tx, tz, flightTime, AIR_DRAG * 1.12);
-        if (actualType === 'lift') vel.vy = Math.max(vel.vy, 10.4);
-        else if (actualType === 'net') vel.vy = Math.max(vel.vy, 3.8);
-        else if (actualType !== 'smash' && actualType !== 'drive' && s.y < 1.4 && vel.vy < 5.6) vel.vy = Math.max(vel.vy, 5.8);
-
+        const vel = solveSafeShot(s.x, s.y, s.z, tx, tz, flightTime, netClear);
         s.vx = vel.vx; s.vy = vel.vy; s.vz = vel.vz;
         s.fastTrail = (!isOverheated && (actualType === 'smash' || actualType === 'drive' || actualType === 'flick'));
         s.spin = spinVal;
@@ -2141,67 +2222,70 @@
       }
 
       // ============================================================
-      // 9. REINFORCED TACTICAL AI ENGINE
+      // 10. REINFORCED TACTICAL AI (EXACT NET-CLEARANCE GUARANTEED!)
       // ============================================================
       function executeAiShot() {
         const s = state.shuttle;
         const cfg = DIFF_CONFIG[state.difficulty];
 
-        // Evaluate player vulnerability (court position + recovery lockout)
         const playerDeep = player.z > 5.4;
         const playerNet  = player.z < 2.9;
         const playerStunned = player.lockoutTimer > 0;
 
         let shotType = 'clear';
-        if (s.y > 1.72 && s.z > -6.0 && (Math.random() < cfg.smashChance || playerStunned)) {
+        if (s.y > 1.78 && s.z > -6.2 && (Math.random() < cfg.smashChance || playerStunned)) {
           shotType = 'smash';
         } else if (playerDeep && Math.random() < cfg.tactical * 0.78) {
           shotType = s.z > -3.0 ? 'net' : 'drop';
         } else if (playerNet && Math.random() < cfg.tactical * 0.85) {
           shotType = Math.random() < 0.55 ? 'flick' : 'lift';
-        } else if (s.y > 1.25 && s.y < 1.9 && Math.random() < cfg.tactical * 0.45) {
+        } else if (s.y > 1.35 && s.y < 1.95 && Math.random() < cfg.tactical * 0.45) {
           shotType = Math.random() < 0.55 ? 'drive' : 'flick';
-        } else if (s.z > -2.4 && Math.random() < 0.55) {
-          shotType = Math.random() < 0.6 ? 'net' : 'lift';
+        } else if (s.z > -2.5 && Math.random() < 0.55) {
+          shotType = Math.random() < 0.55 ? 'net' : 'lift';
         } else {
-          shotType = Math.random() < 0.40 ? 'drop' : 'clear';
+          shotType = Math.random() < 0.38 ? 'drop' : 'clear';
         }
 
-        // Target the open sideline furthest from the player!
         const openSide = player.x >= 0 ? -1 : 1;
         let tx = openSide * (2.35 + Math.random() * (0.68 * cfg.tactical));
-        tx += (Math.random() - 0.5) * cfg.error * 1.4;
-        tx = Math.max(-HALF_W + 0.16, Math.min(HALF_W - 0.16, tx));
+        tx += (Math.random() - 0.5) * cfg.error * 1.3;
+        tx = Math.max(-HALF_W + 0.18, Math.min(HALF_W - 0.18, tx));
 
-        let tz, flightTime;
+        let tz, flightTime, netClear;
         if (shotType === 'smash') {
-          tz = 3.4 + Math.random() * 2.8;
-          flightTime = 0.47 + (1 - cfg.tactical) * 0.14;
+          tz = 3.5 + Math.random() * 2.8;
+          flightTime = 0.50 + (1 - cfg.tactical) * 0.14;
+          netClear = 0.22;
           ai.vy = 4.1;
         } else if (shotType === 'drive') {
           tz = 5.2 + Math.random() * 1.9;
-          flightTime = 0.66;
+          flightTime = 0.70;
+          netClear = 0.24;
         } else if (shotType === 'flick') {
           tz = 6.5 + Math.random() * 1.35;
-          flightTime = 0.78;
+          flightTime = 0.84;
+          netClear = 0.48;
         } else if (shotType === 'net') {
-          tz = 0.75 + Math.random() * 0.65;
-          flightTime = 0.66;
+          tz = 1.05 + Math.random() * 0.65;
+          flightTime = 0.76;
+          netClear = 0.18;
         } else if (shotType === 'drop') {
-          tz = 1.45 + Math.random() * 1.45;
-          flightTime = 0.88;
+          tz = 1.75 + Math.random() * 1.45;
+          flightTime = 0.92;
+          netClear = 0.26;
         } else if (shotType === 'lift') {
           tz = 7.0 + Math.random() * 0.95;
-          flightTime = 1.72;
+          flightTime = 1.78;
+          netClear = 1.65;
         } else {
           tz = 6.2 + Math.random() * 1.5;
-          flightTime = 1.48;
+          flightTime = 1.52;
+          netClear = 1.20;
         }
 
-        const vel = solveBallistic(s.x, s.y, s.z, tx, tz, flightTime, AIR_DRAG * 1.12);
-        if (shotType === 'lift') vel.vy = Math.max(vel.vy, 10.1);
-        else if (shotType === 'net') vel.vy = Math.max(vel.vy, 3.8);
-
+        // Exact simulated solver guarantees AI clears the net cleanly!
+        const vel = solveSafeShot(s.x, s.y, s.z, tx, tz, flightTime, netClear);
         s.vx = vel.vx; s.vy = vel.vy; s.vz = vel.vz;
         s.fastTrail = (shotType === 'smash' || shotType === 'drive' || shotType === 'flick');
         s.spin = shotType === 'net' ? 18 : 0;
@@ -2298,7 +2382,7 @@
       }
 
       // ============================================================
-      // 10. PVP ONLINE MATCHMAKING
+      // 11. PVP ONLINE MATCHMAKING
       // ============================================================
       const elPvpStats = document.getElementById('pvp-server-stats');
       const elPvpConn = document.getElementById('pvp-conn-state');
@@ -2401,7 +2485,7 @@
       }
 
       // ============================================================
-      // 11. INPUT LISTENERS
+      // 12. INPUT LISTENERS
       // ============================================================
       const btnCam = document.getElementById('btn-cam');
       function cycleCameraMode() {
@@ -2564,8 +2648,134 @@
       document.getElementById('btn-pause').addEventListener('click', togglePauseMenu);
 
       // ============================================================
-      // 12. FULL-BODY DISTINCT ANIMATIONS PER ACTION + FP RACKET
+      // 13. FULL-BODY ANIMATIONS + PRECISION DUAL-HAND FIRST-PERSON RIG
       // ============================================================
+      function updateFirstPersonHands(p, dt) {
+        const isFP = CAM_MODES[state.camIndex].id === 'first' && state.mode !== 'menu';
+        p.root.visible = !isFP;
+        fpRig.visible = isFP;
+        if (!isFP) return;
+
+        const s = state.shuttle;
+        const spd = Math.hypot(p.vx, p.vz);
+        const now = performance.now() * 0.005;
+        const bobY = spd > 0.35 ? Math.sin(p.walkCycle) * 0.022 : Math.sin(now) * 0.006;
+        const bobX = spd > 0.35 ? Math.cos(p.walkCycle * 0.5) * 0.014 : 0;
+
+        // Precision ready posture reacts to shuttle side (forehand vs backhand) & height!
+        const relX = s.active ? Math.max(-1, Math.min(1, (s.x - p.x) / 2.2)) : 0.2;
+        const relY = s.active ? Math.max(-0.5, Math.min(1, (s.y - 1.5) / 1.8)) : 0;
+        const isBackhand = relX < -0.22;
+
+        // Default target transforms (ready stance)
+        let rx = (isBackhand ? 0.08 : 0.36) + relX * 0.08 + bobX;
+        let ry = -0.34 + relY * 0.12 + bobY;
+        let rz = -0.58;
+        let rRotX = -0.32 + relY * 0.25;
+        let rRotY = isBackhand ? 0.55 : -0.22;
+        let rRotZ = isBackhand ? 0.72 : 0.22;
+
+        let lx = -0.44 - bobX * 0.6;
+        let ly = -0.44 + bobY * 0.8;
+        let lz = -0.58;
+        let lRotX = -0.42;
+        let lRotY = 0.35;
+        let lRotZ = -0.28;
+
+        // Serve holding posture: left hand holds shuttlecock in front of you!
+        if (state.mode === 'serve' && state.server === 'player') {
+          lx = -0.14; ly = -0.36; lz = -0.56;
+          lRotX = -0.85; lRotY = 0.45; lRotZ = -0.15;
+          rx = 0.34; ry = -0.38; rz = -0.52;
+          rRotX = -0.55; rRotY = -0.35; rRotZ = 0.38;
+        } else if (p.dashTimer > 0) {
+          // Explosive forward lunge reach
+          rx = 0.22; ry = -0.28; rz = -0.74;
+          rRotX = -0.78; rRotY = -0.10; rRotZ = 0.35;
+          lx = -0.54; ly = -0.32; lz = -0.46;
+          lRotX = 0.2; lRotZ = -0.65;
+        }
+
+        // Precision multi-phase animations for ALL 8 actions!
+        if (p.swingTimer > 0) {
+          const t = 1 - p.swingTimer / p.swingDur;
+          if (p.swingType === 'smash') {
+            // Wind-up overhead -> violent downward pronated slam -> follow-through across left
+            if (t < 0.28) {
+              const u = t / 0.28;
+              rx = 0.38; ry = -0.10 + u * 0.38; rz = -0.46;
+              rRotX = 0.75 * u; rRotZ = 0.25;
+              lx = -0.28; ly = -0.15 + u * 0.25; lz = -0.64; lRotX = -0.2;
+            } else {
+              const u = (t - 0.28) / 0.72;
+              rx = 0.38 - u * 0.58; ry = 0.28 - u * 0.72; rz = -0.46 - Math.sin(u * Math.PI) * 0.26;
+              rRotX = 0.75 - u * 2.45; rRotY = -0.2 - u * 0.5; rRotZ = 0.25 + u * 0.65;
+              lx = -0.28 - u * 0.26; ly = 0.10 - u * 0.65; lz = -0.64 + u * 0.14;
+            }
+          } else if (p.swingType === 'clear') {
+            // High smooth overhead whip
+            rx = 0.36 - t * 0.44; ry = 0.16 - t * 0.56; rz = -0.54 - Math.sin(t * Math.PI) * 0.18;
+            rRotX = 0.55 - t * 2.05; rRotY = -0.25; rRotZ = 0.20 + t * 0.45;
+            lx = -0.32 - t * 0.16; ly = -0.05 - t * 0.42; lz = -0.62;
+          } else if (p.swingType === 'drop') {
+            // Soft high-point slice & wrist hold
+            rx = 0.28 - t * 0.16; ry = 0.04 - t * 0.26; rz = -0.66;
+            rRotX = 0.15 - Math.sin(t * Math.PI * 0.85) * 1.15; rRotY = -0.38; rRotZ = 0.48;
+            lx = -0.40; ly = -0.28; lz = -0.60;
+          } else if (p.swingType === 'drive') {
+            // Razor-flat horizontal forehand/backhand sweep
+            if (isBackhand) {
+              rx = -0.24 + t * 0.72; ry = -0.24; rz = -0.60;
+              rRotX = -0.45; rRotY = 1.15 - t * 1.95; rRotZ = 1.15 - t * 0.45;
+            } else {
+              rx = 0.50 - t * 0.82; ry = -0.24; rz = -0.58;
+              rRotX = -0.35; rRotY = -0.95 + t * 1.95; rRotZ = 1.05 - t * 0.35;
+            }
+            lx = -0.48; ly = -0.36; lz = -0.52;
+          } else if (p.swingType === 'lift') {
+            // Low underhand upward scoop
+            rx = 0.24 - t * 0.10; ry = -0.54 + t * 0.62; rz = -0.68;
+            rRotX = -1.45 + t * 1.75; rRotY = -0.15; rRotZ = 0.28;
+            lx = -0.46; ly = -0.48 + t * 0.24; lz = -0.54;
+          } else if (p.swingType === 'net') {
+            // Delicate extended net-spin push with wrist twist
+            rx = 0.16; ry = -0.22 + Math.sin(t * Math.PI) * 0.10; rz = -0.78;
+            rRotX = -1.05 + Math.sin(t * Math.PI) * 0.32; rRotY = -0.15 + Math.sin(t * Math.PI) * 0.55; rRotZ = 0.55 + Math.sin(t * Math.PI) * 0.45;
+            lx = -0.42; ly = -0.34; lz = -0.52;
+          } else if (p.swingType === 'flick') {
+            // Brief deceptive hold -> explosive late wrist snap!
+            const snap = t < 0.38 ? t * 0.22 : 0.084 + Math.pow((t - 0.38) / 0.62, 0.5) * 0.916;
+            rx = 0.32 - snap * 0.48; ry = -0.26 + snap * 0.16; rz = -0.64;
+            rRotX = -0.55 + snap * 0.45; rRotY = -0.65 + snap * 1.45; rRotZ = 0.45 + snap * 0.65;
+          }
+        } else if (p.celebrateTimer > 0) {
+          const pump = Math.sin(p.celebrateTimer * 12) * 0.08;
+          lx = -0.30; ly = -0.16 + pump; lz = -0.54; lRotX = -0.15; lRotZ = 0.15;
+          rx = 0.34; ry = -0.22 - pump; rz = -0.54; rRotX = -0.15;
+        }
+
+        // Fast smooth interpolation so transitions never snap harshly
+        const f = Math.min(1, dt * (p.swingTimer > 0 ? 28 : 14));
+        fpState.rx += (rx - fpState.rx) * f;
+        fpState.ry += (ry - fpState.ry) * f;
+        fpState.rz += (rz - fpState.rz) * f;
+        fpState.rRotX += (rRotX - fpState.rRotX) * f;
+        fpState.rRotY += (rRotY - fpState.rRotY) * f;
+        fpState.rRotZ += (rRotZ - fpState.rRotZ) * f;
+
+        fpState.lx += (lx - fpState.lx) * f;
+        fpState.ly += (ly - fpState.ly) * f;
+        fpState.lz += (lz - fpState.lz) * f;
+        fpState.lRotX += (lRotX - fpState.lRotX) * f;
+        fpState.lRotY += (lRotY - fpState.lRotY) * f;
+        fpState.lRotZ += (lRotZ - fpState.lRotZ) * f;
+
+        fpRightHand.position.set(fpState.rx, fpState.ry, fpState.rz);
+        fpRightHand.rotation.set(fpState.rRotX, fpState.rRotY, fpState.rRotZ);
+        fpLeftHand.position.set(fpState.lx, fpState.ly, fpState.lz);
+        fpLeftHand.rotation.set(fpState.lRotX, fpState.lRotY, fpState.lRotZ);
+      }
+
       function updatePlayerModel(p, isPlayer, dt) {
         if (p.y > 0 || p.vy !== 0) {
           p.vy -= 14.8 * dt;
@@ -2582,100 +2792,75 @@
         const spd = Math.hypot(p.vx, p.vz);
         const now = performance.now() * 0.005;
 
-        // Default target transforms
         let bodyRotX = p.dashTimer > 0 ? 0.42 : Math.min(0.18, spd * 0.022);
         let bodyRotY = 0;
         let bodyRotZ = Math.max(-0.22, Math.min(0.22, -(isPlayer ? p.vx : -p.vx) * 0.028));
         let lArmX = -0.25, lArmZ = 0.34, lElbX = -0.45;
         let rArmX = -0.52, rArmZ = -0.25, rElbX = -0.42, rRackZ = 0;
 
-        // Leg kinematics (Run / Jump Scissor-Kick / Lunge / Split-Step Idle)
         if (p.dashTimer > 0) {
-          // Explosive lunging stride
-          p.leftLeg.hip.rotation.x = 0.65;
-          p.leftLeg.knee.rotation.x = 0.45;
-          p.rightLeg.hip.rotation.x = -0.82;
-          p.rightLeg.knee.rotation.x = 0.92;
+          p.leftLeg.hip.rotation.x = 0.65; p.leftLeg.knee.rotation.x = 0.45;
+          p.rightLeg.hip.rotation.x = -0.82; p.rightLeg.knee.rotation.x = 0.92;
           p.body.position.y = 0.66;
           lArmX = 0.55; lArmZ = 0.65;
         } else if (p.y > 0.06) {
-          // Jump-smash airborne scissor kick
           const airPhase = Math.min(1, p.swingTimer > 0 ? 1 - p.swingTimer / p.swingDur : 0.5);
           p.leftLeg.hip.rotation.x = -0.45 + airPhase * 0.85;
           p.rightLeg.hip.rotation.x = 0.45 - airPhase * 0.95;
-          p.leftLeg.knee.rotation.x = 0.85;
-          p.rightLeg.knee.rotation.x = 0.78;
+          p.leftLeg.knee.rotation.x = 0.85; p.rightLeg.knee.rotation.x = 0.78;
           p.body.position.y = 0.80;
         } else if (spd > 0.35) {
           p.walkCycle += dt * spd * 2.9;
           const stride = Math.sin(p.walkCycle) * 0.58;
-          p.leftLeg.hip.rotation.x = stride;
-          p.rightLeg.hip.rotation.x = -stride;
+          p.leftLeg.hip.rotation.x = stride; p.rightLeg.hip.rotation.x = -stride;
           p.leftLeg.knee.rotation.x = Math.max(0, -stride) * 0.9;
           p.rightLeg.knee.rotation.x = Math.max(0, stride) * 0.9;
           p.body.position.y = 0.80 + Math.abs(Math.sin(p.walkCycle)) * 0.045;
         } else {
-          // Subtle athletic breathing split-step
-          p.leftLeg.hip.rotation.x *= 0.82;
-          p.rightLeg.hip.rotation.x *= 0.82;
+          p.leftLeg.hip.rotation.x *= 0.82; p.rightLeg.hip.rotation.x *= 0.82;
           p.leftLeg.knee.rotation.x += (0.16 - p.leftLeg.knee.rotation.x) * Math.min(1, dt * 10);
           p.rightLeg.knee.rotation.x += (0.16 - p.rightLeg.knee.rotation.x) * Math.min(1, dt * 10);
           p.body.position.y = 0.78 + Math.sin(now) * 0.014;
         }
 
-        // Distinct Full-Body Action Animations for all 8 techniques!
         if (p.swingTimer > 0) {
           p.swingTimer = Math.max(0, p.swingTimer - dt);
           const t = 1 - p.swingTimer / p.swingDur;
 
           if (p.swingType === 'smash') {
-            // Arch back -> explosive overhead slam + torso whip
             bodyRotX = t < 0.35 ? -0.28 : (-0.28 + (t - 0.35) * 1.05);
             bodyRotY = -0.45 + t * 0.95;
             lArmX = -1.6 + t * 2.2; lArmZ = 0.45; lElbX = -0.3;
             rArmX = -2.85 + t * 3.75; rArmZ = -0.32; rElbX = -0.55 + t * 0.7;
           } else if (p.swingType === 'clear') {
-            // Side-on stance, left hand sightings, full high whip
             bodyRotY = -0.52 + t * 0.85;
             lArmX = -1.4 + t * 1.1; lArmZ = 0.38;
             rArmX = -2.35 + t * 3.1; rArmZ = -0.28; rElbX = -0.45 + t * 0.5;
           } else if (p.swingType === 'drop') {
-            // Controlled high reach + soft deceleration wrist tap
-            bodyRotX = 0.16;
-            bodyRotY = -0.25 + t * 0.42;
+            bodyRotX = 0.16; bodyRotY = -0.25 + t * 0.42;
             rArmX = -1.85 + Math.sin(t * Math.PI * 0.8) * 1.25;
             rArmZ = -0.22; rElbX = -0.35;
           } else if (p.swingType === 'drive') {
-            // Low athletic flat side-arm whip across chest
-            bodyRotX = 0.24;
-            bodyRotY = -0.75 + t * 1.5;
+            bodyRotX = 0.24; bodyRotY = -0.75 + t * 1.5;
             lArmX = 0.3; lArmZ = 0.65;
             rArmX = -1.15; rArmZ = -1.35 + t * 1.85; rElbX = -0.65 + t * 0.6;
           } else if (p.swingType === 'lift') {
-            // Deep underhand scoop from knee height upward
-            bodyRotX = 0.38 - t * 0.25;
-            bodyRotY = -0.2 + t * 0.45;
+            bodyRotX = 0.38 - t * 0.25; bodyRotY = -0.2 + t * 0.45;
             p.rightLeg.hip.rotation.x = -0.65; p.rightLeg.knee.rotation.x = 0.72;
             rArmX = 0.75 - t * 2.35; rArmZ = -0.18; rElbX = -0.22;
           } else if (p.swingType === 'net') {
-            // Delicate forward net-lunge with high flat spinning racket slice
             bodyRotX = 0.32;
             p.rightLeg.hip.rotation.x = -0.58; p.rightLeg.knee.rotation.x = 0.65;
             lArmX = 0.5; lArmZ = 0.55;
-            rArmX = -1.25 + Math.sin(t * Math.PI) * 0.35;
-            rArmZ = -0.12; rElbX = -0.2;
+            rArmX = -1.25 + Math.sin(t * Math.PI) * 0.35; rArmZ = -0.12; rElbX = -0.2;
             rRackZ = Math.sin(t * Math.PI) * 0.75;
           } else if (p.swingType === 'flick') {
-            // Deceptive hold -> snappy late wrist flick!
             const snap = t < 0.42 ? t * 0.25 : 0.105 + Math.pow((t - 0.42) / 0.58, 0.55) * 0.895;
             bodyRotY = -0.4 + snap * 0.95;
-            rArmX = -1.35 + snap * 0.75;
-            rArmZ = -0.85 + snap * 1.25;
-            rElbX = -0.6 + snap * 0.55;
-            rRackZ = -0.4 + snap * 0.9;
+            rArmX = -1.35 + snap * 0.75; rArmZ = -0.85 + snap * 1.25;
+            rElbX = -0.6 + snap * 0.55; rRackZ = -0.4 + snap * 0.9;
           }
         } else if (p.celebrateTimer > 0) {
-          // Point-won athletic fist pump!
           const pump = Math.sin(p.celebrateTimer * 12) * 0.25;
           lArmX = -2.1 + pump; lArmZ = 0.45; lElbX = -1.1;
           rArmX = -1.9 - pump; rArmZ = -0.45; rElbX = -0.8;
@@ -2693,47 +2878,22 @@
         p.rightElbow.rotation.x += (rElbX - p.rightElbow.rotation.x) * lerpF;
         p.racket.rotation.z += (rRackZ - p.racket.rotation.z) * lerpF;
 
-        // First-Person visibility & view-model sync
-        if (isPlayer) {
-          const isFP = CAM_MODES[state.camIndex].id === 'first' && state.mode !== 'menu';
-          p.root.visible = !isFP;
-          fpRacketGroup.visible = isFP;
-          if (isFP) {
-            let rx = 0.34, ry = -0.30, rz = -0.56;
-            let rotX = -0.35, rotY = -0.25, rotZ = 0.22;
-            if (p.swingTimer > 0) {
-              const t = 1 - p.swingTimer / p.swingDur;
-              if (p.swingType === 'smash') {
-                rx = 0.28 - t * 0.35; ry = 0.18 - t * 0.55; rz = -0.58 - Math.sin(t * Math.PI) * 0.18;
-                rotX = 0.65 - t * 2.1; rotZ = 0.3 - t * 0.7;
-              } else if (p.swingType === 'drive' || p.swingType === 'flick') {
-                rx = 0.45 - t * 0.72; ry = -0.22; rz = -0.55;
-                rotY = -0.9 + t * 1.7; rotZ = 0.9 - t * 0.4;
-              } else if (p.swingType === 'net' || p.swingType === 'drop') {
-                rx = 0.22; ry = -0.20 + Math.sin(t * Math.PI) * 0.12; rz = -0.68;
-                rotX = -0.85 + Math.sin(t * Math.PI) * 0.35; rotZ = 0.45;
-              } else if (p.swingType === 'lift') {
-                rx = 0.26; ry = -0.45 + t * 0.52; rz = -0.62;
-                rotX = -1.2 + t * 1.45;
-              } else {
-                rx = 0.30 - t * 0.28; ry = 0.05 - t * 0.38; rz = -0.60;
-                rotX = 0.35 - t * 1.65;
-              }
-            } else {
-              // Subtle idle sway + stride bob
-              const bob = spd > 0.3 ? Math.sin(p.walkCycle) * 0.025 : Math.sin(now) * 0.008;
-              ry += bob;
-            }
-            fpRacketGroup.position.set(rx, ry, rz);
-            fpRacketGroup.rotation.set(rotX, rotY, rotZ);
-          }
-        }
+        if (isPlayer) updateFirstPersonHands(p, dt);
       }
 
       function stepSimulation(dt) {
         if (state.paused && state.matchType === 'ai') return;
 
-        // Subtle crowd cheer animation when a point is scored
+        // Impact ripple animation
+        if (rippleTimer > 0) {
+          rippleTimer = Math.max(0, rippleTimer - dt);
+          const p = 1 - rippleTimer / 0.45;
+          impactRipple.scale.setScalar(1 + p * 4.5);
+          impactRipple.material.opacity = (1 - p) * 0.55;
+        } else {
+          impactRipple.material.opacity = 0;
+        }
+
         if (state.crowdCheerTimer > 0) {
           state.crowdCheerTimer = Math.max(0, state.crowdCheerTimer - dt);
           const t = performance.now() * 0.018;
@@ -2743,7 +2903,6 @@
           }
         }
 
-        // Anti-spam heat decay & lockout
         if (player.spamHeat > 0) player.spamHeat = Math.max(0, player.spamHeat - 32 * dt);
         if (player.lockoutTimer > 0) player.lockoutTimer = Math.max(0, player.lockoutTimer - dt);
         const stability = Math.max(0, 100 - player.spamHeat);
@@ -2797,7 +2956,6 @@
           player.vx = 0; player.vz = 0;
         }
 
-        // PvP remote interpolation
         if (state.matchType === 'pvp' && (state.mode === 'rally' || state.mode === 'serve')) {
           const prevX = ai.x, prevZ = ai.z;
           const alpha = Math.min(1, dt * 14);
@@ -2820,7 +2978,6 @@
           if (state.pointTimer <= 0) setupServe();
         }
 
-        // Active Rally Shuttlecock Physics
         const s = state.shuttle;
         if (state.mode === 'rally' && s.active) {
           const prevZ = s.z;
@@ -2849,6 +3006,7 @@
 
           if (s.y <= 0.08 && state.mode === 'rally') {
             s.y = 0.08;
+            spawnImpactRipple(s.x, s.z);
             const inBounds = (Math.abs(s.x) <= HALF_W + 0.05) && (Math.abs(s.z) <= HALF_L + 0.05);
             if (state.matchType === 'ai') {
               if (s.z > 0) awardPoint(inBounds ? 'ai' : 'player', inBounds ? '界內得分 · AI POINT' : '對手出界 · OUT', false);
@@ -2870,7 +3028,6 @@
                 state.aiTargetX = Math.max(-HALF_W, Math.min(HALF_W, pred.x));
                 state.aiTargetZ = Math.max(-HALF_L + 0.3, Math.min(-0.75, pred.z));
 
-                // Trigger AI lunge dash if shuttle is far and falling soon!
                 const distToPred = Math.hypot(state.aiTargetX - ai.x, state.aiTargetZ - ai.z);
                 if (distToPred > 2.8 && pred.t < 0.72 && ai.dashCooldown <= 0 && Math.random() < cfg.dashChance) {
                   ai.dashDirX = (state.aiTargetX - ai.x) / distToPred;
@@ -2880,7 +3037,6 @@
                 }
               }
             } else {
-              // Smart bisector base recovery (shades slightly toward player's X)
               state.aiTargetX = player.x * 0.22 * cfg.tactical;
               state.aiTargetZ = -4.3;
             }
@@ -2909,10 +3065,10 @@
             ai.x = Math.max(-COURT_W / 2 - 0.5, Math.min(COURT_W / 2 + 0.5, ai.x));
             ai.z = Math.max(-HALF_L - 0.7, Math.min(-0.65, ai.z));
 
-            if (state.lastHitter === 'player' && s.z < -0.20 && s.y < 3.25) {
+            if (state.lastHitter === 'player' && s.z < -0.25 && s.y < 3.25) {
               const dToShuttle = Math.hypot(s.x - ai.x, s.z - ai.z);
-              const aiReach = ai.dashTimer > 0 ? 1.95 : 1.62;
-              if (dToShuttle < aiReach && (s.vy < 1.8 || s.y < 2.4)) {
+              const aiReach = ai.dashTimer > 0 ? 1.98 : 1.66;
+              if (dToShuttle < aiReach && (s.vy < 1.8 || s.y < 2.45)) {
                 executeAiShot();
               }
             }
@@ -2921,7 +3077,6 @@
           ai.vx = 0; ai.vz = 0;
         }
 
-        // Update Shuttlecock & Trail
         shuttleMesh.position.set(s.x, s.y, s.z);
         if (s.active && Math.hypot(s.vx, s.vy, s.vz) > 0.2) {
           shuttleMesh.lookAt(s.x + s.vx, s.y + s.vy, s.z + s.vz);
@@ -2960,8 +3115,7 @@
         const mode = CAM_MODES[state.camIndex];
         const isFP = mode.id === 'first' && state.mode !== 'menu';
 
-        // Adjust FOV slightly wider in First-Person for peripheral court awareness
-        const targetFov = isFP ? 64 : 45;
+        const targetFov = isFP ? 68 : 45;
         if (Math.abs(camera.fov - targetFov) > 0.1) {
           camera.fov += (targetFov - camera.fov) * Math.min(1, dt * 8);
           camera.updateProjectionMatrix();
@@ -2972,16 +3126,21 @@
           camTargetPos.set(Math.sin(t) * 4.6, 6.4, 13.4);
           camTargetLook.set(0, 1.1, -0.8);
         } else if (isFP) {
-          // Authentic First-Person eye level + subtle stride head-bob + smooth shuttle gaze tracking
+          // Stable athletic head camera: looks forward across net with capped gentle yaw & smooth pitch
           const spd = Math.hypot(player.vx, player.vz);
-          const bob = (spd > 0.35 && player.y <= 0.05) ? Math.abs(Math.sin(player.walkCycle)) * 0.05 : 0;
-          camTargetPos.set(player.x, player.y + 1.68 + bob, player.z - 0.12);
+          const bob = (spd > 0.35 && player.y <= 0.05) ? Math.abs(Math.sin(player.walkCycle)) * 0.042 : 0;
+          camTargetPos.set(player.x, player.y + 1.66 + bob, player.z + 0.06);
 
           const s = state.shuttle;
-          const lookX = s.active ? (s.x * 0.45 + ai.x * 0.25) : (ai.x * 0.5);
-          const lookY = s.active ? Math.max(1.05, Math.min(3.8, s.y * 0.72 + 0.55)) : 1.45;
-          const lookZ = s.active ? Math.min(player.z - 2.6, Math.max(-6.5, s.z - 2.2)) : -4.5;
-          camTargetLook.set(lookX, lookY, lookZ);
+          const forwardZ = player.z - 8.5;
+          // Gentle horizontal gaze toward shuttle (capped so WASD never feels twisted!)
+          const rawDx = s.active ? (s.x - player.x) * 0.34 : (ai.x - player.x) * 0.24;
+          const lookX = player.x + Math.max(-2.4, Math.min(2.4, rawDx));
+          // Smooth elevation tracking for high clears & net drops
+          const lookY = s.active
+            ? Math.max(0.85, Math.min(4.6, 1.25 + (s.y - 1.5) * 0.58))
+            : 1.48;
+          camTargetLook.set(lookX, lookY, forwardZ);
         } else if (mode.id === 'dynamic') {
           camTargetPos.set(player.x * 0.44, mode.pos[1], mode.pos[2] + (player.z - 4.4) * 0.28);
           camTargetLook.set(state.shuttle.x * 0.28, 1.15, -2.1);
@@ -2990,9 +3149,8 @@
           camTargetLook.set(mode.look[0] + state.shuttle.x * 0.1, mode.look[1], mode.look[2]);
         }
 
-        const lerpAlpha = Math.min(1, dt * (isFP ? 16 : 5.2));
-        camera.position.lerp(camTargetPos, lerpAlpha);
-        currentLook.lerp(camTargetLook, Math.min(1, dt * (isFP ? 10 : 5.2)));
+        camera.position.lerp(camTargetPos, Math.min(1, dt * (isFP ? 18 : 5.2)));
+        currentLook.lerp(camTargetLook, Math.min(1, dt * (isFP ? 9.5 : 5.2)));
         camera.lookAt(currentLook);
       }
 
