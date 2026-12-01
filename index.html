@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>WUSPER BMT — 3D 羽毛球錦標賽</title>
-  <meta name="description" content="現代體育館風格 3D 羽毛球前端網頁遊戲 — 支援 AI 與線上 PvP 即時匹配" />
+  <meta name="description" content="現代體育館風格 3D 羽毛球前端網頁遊戲 — 支援第一人稱、強化 AI 與線上 PvP 即時匹配" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -208,7 +208,6 @@
       margin-left: 4px;
     }
 
-    /* Spam / Rhythm Stability Meter */
     .rhythm-wrap {
       display: inline-flex;
       align-items: center;
@@ -250,7 +249,7 @@
     .icon-btn:hover { background: #ffffff; border-color: rgba(15, 23, 42, 0.25); }
     .icon-btn:active { transform: scale(0.96); }
 
-    /* Broadcast Event Toast (Score / Fault / Penalty only) */
+    /* Broadcast Event Toast */
     .callout-wrap {
       position: fixed;
       top: 90px;
@@ -285,10 +284,7 @@
     .shot-toast.point-ai { background: #1e40af; }
     .shot-toast.fault { background: var(--red); }
 
-    /* ============================================================
-       ERGONOMIC MOBILE TOUCH LAYER
-       Left half-screen dynamic joystick (no idle hint) + 8-action double thumb-arc
-       ============================================================ */
+    /* Mobile Touch Layer */
     .touch-layer {
       position: fixed;
       inset: 0;
@@ -347,7 +343,6 @@
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.32);
     }
 
-    /* Right-thumb ergonomic 8-action double arc */
     .thumb-arc {
       position: fixed;
       right: max(12px, env(safe-area-inset-right, 12px));
@@ -389,12 +384,10 @@
     .arc-btn.cooldown { opacity: 0.45; filter: grayscale(0.5); }
     .arc-btn.locked { opacity: 0.38; filter: grayscale(0.75); }
 
-    /* Primary thumb anchor */
     .arc-smash {
       right: 4px; bottom: 4px; width: 78px; height: 78px; font-size: 14px;
       background: linear-gradient(145deg, #ea580c, #d97706);
     }
-    /* Inner thumb arc */
     .arc-clear {
       right: 92px; bottom: 6px; width: 60px; height: 60px; font-size: 12.5px;
       background: linear-gradient(145deg, #198754, #157347);
@@ -407,7 +400,6 @@
       right: 6px; bottom: 92px; width: 58px; height: 58px; font-size: 12.5px;
       background: linear-gradient(145deg, #2563eb, #1d4ed8);
     }
-    /* Outer thumb arc (4 specialized techniques) */
     .arc-net {
       right: 160px; bottom: 12px; width: 52px; height: 52px; font-size: 11px;
       background: linear-gradient(145deg, #0284c7, #0369a1);
@@ -692,7 +684,7 @@
   <div class="hud-top">
     <div class="scoreboard" aria-label="計分板">
       <div class="sb-header">
-        <span id="sb-court-title">WUSPER OPEN · COURT 01</span>
+        <span id="sb-court-title">WUSPER OPEN · GRAND COURT</span>
         <span class="sb-badge" id="sb-format">11 分賽</span>
       </div>
       <div class="sb-row">
@@ -713,30 +705,29 @@
       <div class="telemetry-pill">
         <span class="hide-sm">回合<strong id="hud-rally">0</strong></span>
         <span class="hide-sm">球速<strong id="hud-speed">0 km/h</strong></span>
-        <span class="rhythm-wrap" title="揮拍節奏穩定度（連按將觸發僵直與失誤懲罰）">
+        <span class="rhythm-wrap" title="揮拍節奏穩定度">
           節奏
           <span class="rhythm-bar"><span class="rhythm-fill" id="rhythm-fill"></span></span>
         </span>
       </div>
-      <button type="button" class="icon-btn" id="btn-cam" title="切換鏡頭視角">視角：標準</button>
+      <button type="button" class="icon-btn" id="btn-cam" title="切換視角（快捷鍵 V）">視角：標準</button>
       <button type="button" class="icon-btn" id="btn-mute" title="開啟或靜音音效">音效：開</button>
       <button type="button" class="icon-btn" id="btn-pause" title="暫停或設定">選單</button>
     </div>
   </div>
 
-  <!-- Broadcast Toast -->
+  <!-- Broadcast Event Toast -->
   <div class="callout-wrap">
     <div class="shot-toast" id="shot-toast">SMASH · 298 km/h</div>
   </div>
 
-  <!-- Mobile Ergonomic Touch Layer (no idle helper hints) -->
+  <!-- Mobile Touch Layer -->
   <div class="touch-layer" id="touch-layer">
     <div class="left-touch-zone" id="left-touch-zone"></div>
     <div class="floating-joystick" id="floating-joystick">
       <div class="joystick-knob" id="joystick-knob"></div>
     </div>
 
-    <!-- Right-thumb ergonomic 8-action double arc -->
     <div class="thumb-arc" id="thumb-arc">
       <button type="button" class="arc-btn arc-dash" id="touch-dash">跨步<span class="sub">DASH</span></button>
       <button type="button" class="arc-btn arc-flick" id="touch-flick">假推<span class="sub">FLICK</span></button>
@@ -755,7 +746,7 @@
       <div class="modal-hero">
         <span class="modal-kicker">WUSPER BADMINTON CHAMPIONSHIP</span>
         <h1>3D 羽毛球錦標賽</h1>
-        <p>擴大賽場尺度、無輔助純競技判定、連按僵直懲罰與即時線上 PvP 匹配。</p>
+        <p>高質感室內場館、全身動作細化、第一人稱持拍視角、強化戰術 AI 與即時線上 PvP。</p>
       </div>
       <div class="modal-body">
         <div class="mode-tabs">
@@ -779,7 +770,7 @@
           </div>
 
           <div class="keys-compact">
-            <strong>鍵位：</strong>WASD 移動 · <strong>J</strong> 高遠 · <strong>K</strong> 吊球 · <strong>U</strong> 平抽 · <strong>I</strong> 挑球 · <strong>O</strong> 搓網 · <strong>H</strong> 假推 · <strong>Space</strong> 殺球/發球 · <strong>Shift</strong> 跨步
+            <strong>鍵位：</strong>WASD 移動 · <strong>J</strong> 高遠 · <strong>K</strong> 吊球 · <strong>U</strong> 平抽 · <strong>I</strong> 挑球 · <strong>O</strong> 搓網 · <strong>H</strong> 假推 · <strong>Space</strong> 殺球/發球 · <strong>Shift</strong> 跨步 · <strong>V</strong> 切換視角（含第一人稱）
           </div>
 
           <button type="button" class="primary-btn" id="btn-start">開始單人比賽</button>
@@ -816,7 +807,7 @@
   <div class="overlay hidden" id="result-overlay">
     <div class="modal-card">
       <div class="modal-hero" id="result-hero">
-        <span class="modal-kicker">MATCH RESULT · COURT 01</span>
+        <span class="modal-kicker">MATCH RESULT · GRAND COURT</span>
         <h1 id="result-title">比賽勝利！</h1>
         <p id="result-sub">你以 2 - 0 拿下本場錦標賽勝利。</p>
       </div>
@@ -846,12 +837,11 @@
       'use strict';
 
       // ============================================================
-      // 1. EXPANDED COURT & COMPETITIVE CONSTANTS
+      // 1. CONSTANTS & STRENGTHENED AI CONFIG
       // ============================================================
       const PVP_HTTP = 'https://wusper-bmt-pvp.wusui1325.workers.dev';
       const PVP_WS   = 'wss://wusper-bmt-pvp.wusui1325.workers.dev/ws';
 
-      // Larger, more athletic court dimensions
       const COURT_L = 16.4;
       const COURT_W = 7.6;
       const SINGLES_W = 6.5;
@@ -861,16 +851,18 @@
       const GRAVITY = 9.8;
       const AIR_DRAG = 0.215;
 
+      // Reinforced tactical AI profiles
       const DIFF_CONFIG = {
-        club:  { label: '業餘',   speed: 5.5, react: 0.25, error: 0.60, smashChance: 0.24 },
-        pro:   { label: '專業',   speed: 7.1, react: 0.14, error: 0.28, smashChance: 0.52 },
-        champ: { label: '錦標賽', speed: 8.4, react: 0.07, error: 0.11, smashChance: 0.78 }
+        club:  { label: '業餘',   speed: 6.1, react: 0.19, error: 0.45, smashChance: 0.34, dashChance: 0.15, tactical: 0.45 },
+        pro:   { label: '專業',   speed: 7.9, react: 0.09, error: 0.16, smashChance: 0.68, dashChance: 0.55, tactical: 0.80 },
+        champ: { label: '錦標賽', speed: 9.2, react: 0.03, error: 0.05, smashChance: 0.88, dashChance: 0.90, tactical: 0.98 }
       };
 
       const CAM_MODES = [
-        { id: 'standard',  label: '視角：標準', pos: [0, 5.9, 13.6], look: [0, 1.0, -1.8] },
-        { id: 'broadcast', label: '視角：轉播', pos: [0, 9.2, 15.2], look: [0, 0.5, -0.6] },
-        { id: 'dynamic',   label: '視角：動感', pos: [0, 4.9, 12.4], look: [0, 1.2, -2.2] }
+        { id: 'standard',  label: '視角：標準',   pos: [0, 5.9, 13.6], look: [0, 1.0, -1.8] },
+        { id: 'first',     label: '視角：第一人稱', pos: [0, 1.72, 4.0], look: [0, 1.4, -5.0] },
+        { id: 'broadcast', label: '視角：轉播',   pos: [0, 9.2, 15.2], look: [0, 0.5, -0.6] },
+        { id: 'dynamic',   label: '視角：動感',   pos: [0, 4.9, 12.4], look: [0, 1.2, -2.2] }
       ];
 
       // ============================================================
@@ -1007,14 +999,14 @@
       }
 
       // ============================================================
-      // 3. THREE.JS SCENE — GRAND MODERN INDOOR ARENA
+      // 3. THREE.JS HIGH-QUALITY RENDERING & PMREM ENVIRONMENT
       // ============================================================
       const container = document.getElementById('game-container');
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0xdbe3ee);
-      scene.fog = new THREE.Fog(0xdbe3ee, 34, 78);
+      scene.background = new THREE.Color(0xd7e0eb);
+      scene.fog = new THREE.Fog(0xd7e0eb, 36, 82);
 
-      const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 130);
+      const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.08, 140);
       const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(window.innerWidth, window.innerHeight);
@@ -1022,55 +1014,93 @@
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.outputEncoding = THREE.sRGBEncoding;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.06;
+      renderer.toneMappingExposure = 1.08;
       container.appendChild(renderer.domElement);
 
-      const hemiLight = new THREE.HemisphereLight(0xfdfeff, 0x2c5c46, 0.88);
-      hemiLight.position.set(0, 24, 0);
+      // Build procedural indoor stadium IBL environment map for realistic PBR reflections
+      function createStadiumEnvMap() {
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        pmrem.compileEquirectangularShader();
+        const envScene = new THREE.Scene();
+        envScene.background = new THREE.Color(0xc8d4e3);
+
+        // Warm-white stadium ceiling light panels
+        const lampMat = new THREE.MeshBasicMaterial({ color: 0xfffdf5 });
+        for (let x = -6; x <= 6; x += 4) {
+          for (let z = -8; z <= 8; z += 5) {
+            const p = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.2), lampMat);
+            p.position.set(x, 8, z);
+            p.rotation.x = Math.PI / 2;
+            envScene.add(p);
+          }
+        }
+        // Subtle green court bounce below
+        const floorBounce = new THREE.Mesh(
+          new THREE.PlaneGeometry(24, 24),
+          new THREE.MeshBasicMaterial({ color: 0x266348 })
+        );
+        floorBounce.rotation.x = -Math.PI / 2;
+        floorBounce.position.y = -4;
+        envScene.add(floorBounce);
+
+        const rt = pmrem.fromScene(envScene, 0.04);
+        pmrem.dispose();
+        return rt.texture;
+      }
+      scene.environment = createStadiumEnvMap();
+
+      // Multi-point daylight indoor stadium lighting
+      const hemiLight = new THREE.HemisphereLight(0xffffff, 0x2a5a44, 0.78);
+      hemiLight.position.set(0, 26, 0);
       scene.add(hemiLight);
 
-      const keyLight = new THREE.DirectionalLight(0xfffcf4, 1.04);
-      keyLight.position.set(7.5, 19, 9.5);
+      const keyLight = new THREE.DirectionalLight(0xfffcf2, 1.08);
+      keyLight.position.set(7.5, 20, 9.5);
       keyLight.castShadow = true;
       keyLight.shadow.mapSize.width = 2048;
       keyLight.shadow.mapSize.height = 2048;
       keyLight.shadow.camera.near = 2;
       keyLight.shadow.camera.far = 48;
-      keyLight.shadow.camera.left = -13;
-      keyLight.shadow.camera.right = 13;
-      keyLight.shadow.camera.top = 15;
-      keyLight.shadow.camera.bottom = -15;
-      keyLight.shadow.bias = -0.0004;
+      keyLight.shadow.camera.left = -12.5;
+      keyLight.shadow.camera.right = 12.5;
+      keyLight.shadow.camera.top = 14.5;
+      keyLight.shadow.camera.bottom = -14.5;
+      keyLight.shadow.bias = -0.00035;
       scene.add(keyLight);
 
-      const rimLight = new THREE.DirectionalLight(0xdceaff, 0.42);
-      rimLight.position.set(-10, 13, -12);
-      scene.add(rimLight);
+      const fillLight = new THREE.DirectionalLight(0xdcebff, 0.42);
+      fillLight.position.set(-10, 14, -12);
+      scene.add(fillLight);
 
       // ============================================================
-      // 4. PROCEDURAL HIGH-RES TEXTURES
+      // 4. HIGH-RES PROCEDURAL PBR TEXTURES
       // ============================================================
       function createWoodFloorTexture() {
         const c = document.createElement('canvas');
         c.width = 512; c.height = 512;
         const ctx = c.getContext('2d');
-        ctx.fillStyle = '#d8c3a5';
+        ctx.fillStyle = '#d8c2a3';
         ctx.fillRect(0, 0, 512, 512);
-        const plankH = 32;
+        const plankH = 28;
         for (let y = 0; y < 512; y += plankH) {
           for (let x = 0; x < 512; x += 128) {
             const offset = ((y / plankH) % 2) * 64;
-            const shade = 202 + Math.floor(Math.random() * 20);
-            ctx.fillStyle = `rgb(${shade}, ${shade - 20}, ${shade - 46})`;
+            const shade = 200 + Math.floor(Math.random() * 24);
+            ctx.fillStyle = `rgb(${shade}, ${shade - 21}, ${shade - 48})`;
             ctx.fillRect((x + offset) % 512, y, 127, plankH - 1);
-            ctx.strokeStyle = 'rgba(100, 72, 42, 0.14)';
+            // Wood grain streaks
+            ctx.fillStyle = 'rgba(110, 76, 40, 0.06)';
+            ctx.fillRect((x + offset) % 512, y + 6, 127, 3);
+            ctx.fillRect((x + offset) % 512, y + 17, 127, 2);
+            ctx.strokeStyle = 'rgba(92, 64, 34, 0.16)';
             ctx.strokeRect((x + offset) % 512, y, 127, plankH - 1);
           }
         }
         const tex = new THREE.CanvasTexture(c);
         tex.wrapS = THREE.RepeatWrapping;
         tex.wrapT = THREE.RepeatWrapping;
-        tex.repeat.set(11, 13);
+        tex.repeat.set(12, 14);
+        tex.anisotropy = 8;
         tex.encoding = THREE.sRGBEncoding;
         return tex;
       }
@@ -1081,17 +1111,22 @@
         c.width = w; c.height = h;
         const ctx = c.getContext('2d');
 
-        ctx.fillStyle = '#186345';
+        ctx.fillStyle = '#176043';
         ctx.fillRect(0, 0, w, h);
 
-        ctx.fillStyle = 'rgba(255,255,255,0.02)';
-        for (let i = 0; i < 8500; i++) ctx.fillRect(Math.random() * w, Math.random() * h, 2, 2);
+        // Fine tactile sports mat grain
+        ctx.fillStyle = 'rgba(255,255,255,0.024)';
+        for (let i = 0; i < 11000; i++) ctx.fillRect(Math.random() * w, Math.random() * h, 2, 2);
 
         const matW = 9.6, matL = 19.4;
         const pxX = m => (m / matW + 0.5) * w;
         const pxZ = m => (m / matL + 0.5) * h;
 
-        ctx.fillStyle = '#1f7a55';
+        // Tournament green inner court with subtle center luminance gradient
+        const grad = ctx.createRadialGradient(w / 2, h / 2, 80, w / 2, h / 2, 950);
+        grad.addColorStop(0, '#22835c');
+        grad.addColorStop(1, '#1b6d4c');
+        ctx.fillStyle = grad;
         ctx.fillRect(pxX(-COURT_W / 2), pxZ(-HALF_L), (COURT_W / matW) * w, (COURT_L / matL) * h);
 
         ctx.strokeStyle = '#ffffff';
@@ -1101,7 +1136,6 @@
         const line = (x1, z1, x2, z2) => {
           ctx.beginPath(); ctx.moveTo(pxX(x1), pxZ(z1)); ctx.lineTo(pxX(x2), pxZ(z2)); ctx.stroke();
         };
-
         line(-HALF_W, -HALF_L, -HALF_W, HALF_L);
         line(HALF_W, -HALF_L, HALF_W, HALF_L);
         line(-COURT_W / 2, -HALF_L + 0.92, COURT_W / 2, -HALF_L + 0.92);
@@ -1111,7 +1145,7 @@
         line(0, -HALF_L, 0, -2.35);
         line(0, 2.35, 0, HALF_L);
 
-        ctx.fillStyle = 'rgba(255,255,255,0.28)';
+        ctx.fillStyle = 'rgba(255,255,255,0.30)';
         ctx.font = '800 30px Inter, sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText('WUSPER OPEN · GRAND COURT', w / 2, pxZ(-HALF_L - 0.72));
@@ -1128,13 +1162,12 @@
         c.width = 256; c.height = 64;
         const ctx = c.getContext('2d');
         ctx.clearRect(0, 0, 256, 64);
-        ctx.strokeStyle = 'rgba(26, 36, 52, 0.85)';
+        ctx.strokeStyle = 'rgba(22, 32, 48, 0.86)';
         ctx.lineWidth = 2;
         for (let x = 0; x <= 256; x += 10) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 64); ctx.stroke(); }
         for (let y = 0; y <= 64; y += 10) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(256, y); ctx.stroke(); }
         const tex = new THREE.CanvasTexture(c);
-        tex.wrapS = THREE.RepeatWrapping;
-        tex.wrapT = THREE.RepeatWrapping;
+        tex.wrapS = THREE.RepeatWrapping; tex.wrapT = THREE.RepeatWrapping;
         tex.repeat.set(8, 1);
         return tex;
       }
@@ -1159,12 +1192,16 @@
         c.width = 256; c.height = 256;
         const ctx = c.getContext('2d');
         ctx.fillStyle = baseHex; ctx.fillRect(0, 0, 256, 256);
-        ctx.fillStyle = stripeHex; ctx.fillRect(0, 0, 256, 36);
-        ctx.beginPath(); ctx.moveTo(0, 190); ctx.lineTo(256, 150); ctx.lineTo(256, 178); ctx.lineTo(0, 218); ctx.closePath(); ctx.fill();
+        // Dynamic diagonal athletic jersey stripe
+        ctx.fillStyle = stripeHex;
+        ctx.fillRect(0, 0, 256, 30);
+        ctx.beginPath();
+        ctx.moveTo(0, 198); ctx.lineTo(256, 146); ctx.lineTo(256, 180); ctx.lineTo(0, 230);
+        ctx.closePath(); ctx.fill();
         ctx.fillStyle = baseHex === '#ffffff' ? '#132238' : '#ffffff';
         ctx.font = '900 72px Inter, sans-serif';
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(numText, 128, 106);
+        ctx.fillText(numText, 128, 104);
         const tex = new THREE.CanvasTexture(c);
         tex.encoding = THREE.sRGBEncoding;
         return tex;
@@ -1175,7 +1212,7 @@
         c.width = 128; c.height = 128;
         const ctx = c.getContext('2d');
         ctx.clearRect(0, 0, 128, 128);
-        ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+        ctx.strokeStyle = 'rgba(255,255,255,0.78)';
         ctx.lineWidth = 2;
         for (let i = 8; i < 128; i += 10) {
           ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 128); ctx.stroke();
@@ -1228,34 +1265,38 @@
       }
 
       // ============================================================
-      // 5. BUILD LARGER GRAND CHAMPIONSHIP ARENA
+      // 5. BUILD HIGH-DETAIL MODERN SPORTS ARENA
       // ============================================================
+      const crowdMeshes = [];
       function buildArena() {
+        // Varnished maple outer floor with subtle realistic specular reflection
         const outerFloor = new THREE.Mesh(
-          new THREE.PlaneGeometry(58, 68),
-          new THREE.MeshStandardMaterial({ map: createWoodFloorTexture(), roughness: 0.48, metalness: 0.05 })
+          new THREE.PlaneGeometry(60, 70),
+          new THREE.MeshStandardMaterial({ map: createWoodFloorTexture(), roughness: 0.34, metalness: 0.08 })
         );
         outerFloor.rotation.x = -Math.PI / 2;
         outerFloor.position.y = -0.025;
         outerFloor.receiveShadow = true;
         scene.add(outerFloor);
 
+        // Main tournament PVC court mat
         const courtMat = new THREE.Mesh(
           new THREE.BoxGeometry(9.6, 0.02, 19.4),
-          new THREE.MeshStandardMaterial({ map: createCourtTexture(), roughness: 0.72, metalness: 0.03 })
+          new THREE.MeshStandardMaterial({ map: createCourtTexture(), roughness: 0.66, metalness: 0.04 })
         );
         courtMat.position.y = -0.01;
         courtMat.receiveShadow = true;
         scene.add(courtMat);
 
-        const postMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.3, metalness: 0.65 });
+        // Net posts & weighted bases
+        const postMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.25, metalness: 0.75 });
         [-COURT_W / 2 - 0.06, COURT_W / 2 + 0.06].forEach(x => {
-          const post = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, NET_H + 0.03, 16), postMat);
+          const post = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, NET_H + 0.03, 18), postMat);
           post.position.set(x, (NET_H + 0.03) / 2, 0);
           post.castShadow = true;
           scene.add(post);
 
-          const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.04, 16), new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.4 }));
+          const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.045, 16), new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.3, metalness: 0.4 }));
           cap.position.set(x, NET_H + 0.03, 0);
           scene.add(cap);
 
@@ -1275,7 +1316,7 @@
 
         const topTape = new THREE.Mesh(
           new THREE.BoxGeometry(COURT_W + 0.16, 0.08, 0.028),
-          new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.35 })
+          new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.32 })
         );
         topTape.position.set(0, NET_H, 0);
         topTape.castShadow = true;
@@ -1286,7 +1327,7 @@
 
         const backBoard = new THREE.Mesh(
           new THREE.BoxGeometry(19.0, 0.96, 0.20),
-          new THREE.MeshStandardMaterial({ map: boardBackTex, roughness: 0.48 })
+          new THREE.MeshStandardMaterial({ map: boardBackTex, roughness: 0.42 })
         );
         backBoard.position.set(0, 0.48, -12.0);
         backBoard.castShadow = true; backBoard.receiveShadow = true;
@@ -1295,31 +1336,45 @@
         [-8.4, 8.4].forEach(x => {
           const sideBoard = new THREE.Mesh(
             new THREE.BoxGeometry(0.20, 0.88, 23.2),
-            new THREE.MeshStandardMaterial({ map: boardSideTex, roughness: 0.48 })
+            new THREE.MeshStandardMaterial({ map: boardSideTex, roughness: 0.42 })
           );
           sideBoard.position.set(x, 0.44, 0);
           sideBoard.castShadow = true; sideBoard.receiveShadow = true;
           scene.add(sideBoard);
         });
 
-        // Arena Wall Scoreboard
+        // Arena Wall Scoreboard + Architectural Wooden Acoustic Wall Slats
+        const backWall = new THREE.Mesh(
+          new THREE.PlaneGeometry(42, 16),
+          new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.8 })
+        );
+        backWall.position.set(0, 8, -21.2);
+        scene.add(backWall);
+
+        const slatMat = new THREE.MeshStandardMaterial({ color: 0xb68d68, roughness: 0.68 });
+        for (let sx = -16; sx <= 16; sx += 1.6) {
+          const slat = new THREE.Mesh(new THREE.BoxGeometry(0.22, 13, 0.14), slatMat);
+          slat.position.set(sx, 7.2, -21.05);
+          scene.add(slat);
+        }
+
         const wallSbFrame = new THREE.Mesh(
           new THREE.BoxGeometry(10.2, 2.6, 0.28),
-          new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5, metalness: 0.3 })
+          new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4, metalness: 0.4 })
         );
-        wallSbFrame.position.set(0, 7.2, -19.8);
+        wallSbFrame.position.set(0, 7.3, -19.8);
         scene.add(wallSbFrame);
 
         const wallSbFace = new THREE.Mesh(
           new THREE.PlaneGeometry(9.8, 2.35),
           new THREE.MeshBasicMaterial({ map: wallSbTex })
         );
-        wallSbFace.position.set(0, 7.2, -19.65);
+        wallSbFace.position.set(0, 7.3, -19.65);
         scene.add(wallSbFace);
         updateArenaScoreboard(0, 0, 0, 0, 0, 'PLAYER', 'AI');
 
-        // Expanded Tiered Spectator Stands
-        const standMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.8 });
+        // Tiered Spectator Stands & Crowd
+        const standMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.78 });
         const seatColors = [0x1e3a5f, 0x157347, 0x475569, 0x2563eb, 0xb45309, 0xe2e8f0];
         for (let row = 0; row < 6; row++) {
           const y = 0.65 + row * 0.76;
@@ -1330,14 +1385,19 @@
           scene.add(tier);
 
           for (let s = -12.5; s <= 12.5; s += 1.05) {
-            if (Math.random() > 0.7) continue;
+            if (Math.random() > 0.72) continue;
             const col = seatColors[(Math.abs(Math.round(s * 2)) + row) % seatColors.length];
+            const spec = new THREE.Group();
+            spec.position.set(s, y + 0.52, zBack + 0.14);
             const torso = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.44, 0.28), new THREE.MeshStandardMaterial({ color: col, roughness: 0.7 }));
-            torso.position.set(s, y + 0.52, zBack + 0.14);
-            scene.add(torso);
+            spec.add(torso);
             const head = new THREE.Mesh(new THREE.SphereGeometry(0.13, 8, 8), new THREE.MeshStandardMaterial({ color: 0xe8be9e, roughness: 0.7 }));
-            head.position.set(s, y + 0.86, zBack + 0.14);
-            scene.add(head);
+            head.position.y = 0.34;
+            spec.add(head);
+            spec.userData.baseY = y + 0.52;
+            spec.userData.phase = Math.random() * Math.PI * 2;
+            scene.add(spec);
+            crowdMeshes.push(spec);
           }
 
           [-1, 1].forEach(side => {
@@ -1350,38 +1410,43 @@
 
         // Umpire High Chair
         const chairGroup = new THREE.Group();
-        const frameMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.35, metalness: 0.45 });
+        const frameMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.28, metalness: 0.65 });
         const seatMat = new THREE.MeshStandardMaterial({ color: 0x132238, roughness: 0.55 });
         [[-0.28, -0.28], [0.28, -0.28], [-0.28, 0.28], [0.28, 0.28]].forEach(([lx, lz]) => {
           const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 2.0, 8), frameMat);
-          leg.position.set(lx, 1.0, lz);
-          leg.castShadow = true;
-          chairGroup.add(leg);
+          leg.position.set(lx, 1.0, lz); leg.castShadow = true; chairGroup.add(leg);
         });
         const chairSeat = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.08, 0.58), seatMat);
-        chairSeat.position.set(0, 2.0, 0);
-        chairGroup.add(chairSeat);
+        chairSeat.position.set(0, 2.0, 0); chairGroup.add(chairSeat);
         const chairBack = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.56, 0.58), seatMat);
-        chairBack.position.set(-0.28, 2.3, 0);
-        chairGroup.add(chairBack);
+        chairBack.position.set(-0.28, 2.3, 0); chairGroup.add(chairBack);
         chairGroup.position.set(-5.3, 0, 0);
         scene.add(chairGroup);
 
-        // Overhead Timber + Steel Stadium Roof Trusses
-        const trussMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.45, metalness: 0.55 });
+        // Overhead Timber + Steel Roof Trusses & Soft Daylight Beams
+        const trussMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.35, metalness: 0.65 });
         const timberMat = new THREE.MeshStandardMaterial({ color: 0xb08968, roughness: 0.72 });
-        const panelMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+        const panelMat = new THREE.MeshBasicMaterial({ color: 0xfffef8 });
+        const beamMat = new THREE.MeshBasicMaterial({
+          color: 0xfffcf0,
+          transparent: true,
+          opacity: 0.032,
+          depthWrite: false,
+          side: THREE.DoubleSide
+        });
         [-10, -3.5, 3.5, 10].forEach(z => {
           const beam = new THREE.Mesh(new THREE.BoxGeometry(27, 0.32, 0.32), trussMat);
-          beam.position.set(0, 13.0, z);
-          scene.add(beam);
+          beam.position.set(0, 13.0, z); scene.add(beam);
           const baffle = new THREE.Mesh(new THREE.BoxGeometry(25, 0.16, 0.60), timberMat);
-          baffle.position.set(0, 13.35, z);
-          scene.add(baffle);
+          baffle.position.set(0, 13.35, z); scene.add(baffle);
           [-5.4, 5.4].forEach(x => {
             const lightPanel = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.1, 1.0), panelMat);
-            lightPanel.position.set(x, 12.75, z);
-            scene.add(lightPanel);
+            lightPanel.position.set(x, 12.75, z); scene.add(lightPanel);
+
+            // Soft natural daylight cone
+            const shaft = new THREE.Mesh(new THREE.ConeGeometry(4.2, 11.5, 16, 1, true), beamMat);
+            shaft.position.set(x, 7.0, z);
+            scene.add(shaft);
           });
         });
       }
@@ -1389,41 +1454,34 @@
       buildArena();
 
       // ============================================================
-      // 6. 3D SHUTTLECOCK (NO LANDING RING HELPER!)
+      // 6. 3D SHUTTLECOCK & SUBTLE IMPACT RIPPLE
       // ============================================================
       function createShuttlecock() {
         const group = new THREE.Group();
         const cork = new THREE.Mesh(
           new THREE.SphereGeometry(0.056, 18, 14),
-          new THREE.MeshStandardMaterial({ color: 0xfefce8, roughness: 0.45 })
+          new THREE.MeshStandardMaterial({ color: 0xfefce8, roughness: 0.4 })
         );
-        cork.position.set(0, 0, 0.045);
-        group.add(cork);
+        cork.position.set(0, 0, 0.045); group.add(cork);
 
         const band = new THREE.Mesh(
           new THREE.CylinderGeometry(0.057, 0.057, 0.026, 18),
-          new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.35 })
+          new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.32 })
         );
-        band.rotation.x = Math.PI / 2;
-        band.position.set(0, 0, 0.015);
-        group.add(band);
+        band.rotation.x = Math.PI / 2; band.position.set(0, 0, 0.015); group.add(band);
 
         const skirt = new THREE.Mesh(
           new THREE.CylinderGeometry(0.118, 0.052, 0.165, 16, 1, true),
-          new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.55, side: THREE.DoubleSide })
+          new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5, side: THREE.DoubleSide })
         );
-        skirt.rotation.x = Math.PI / 2;
-        skirt.position.set(0, 0, -0.075);
-        group.add(skirt);
+        skirt.rotation.x = Math.PI / 2; skirt.position.set(0, 0, -0.075); group.add(skirt);
 
-        const ribMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.5 });
+        const ribMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.45 });
         for (let i = 0; i < 12; i++) {
           const ang = (i / 12) * Math.PI * 2;
           const rib = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.005, 0.175), ribMat);
           rib.position.set(Math.cos(ang) * 0.084, Math.sin(ang) * 0.084, -0.078);
-          rib.rotation.z = ang;
-          rib.rotation.y = Math.cos(ang) * 0.22;
-          rib.rotation.x = -Math.sin(ang) * 0.22;
+          rib.rotation.z = ang; rib.rotation.y = Math.cos(ang) * 0.22; rib.rotation.x = -Math.sin(ang) * 0.22;
           group.add(rib);
         }
 
@@ -1433,8 +1491,6 @@
       }
 
       const shuttleMesh = createShuttlecock();
-
-      // Natural ground shadow only (no assisted landing ring!)
       const shuttleShadow = new THREE.Mesh(
         new THREE.CircleGeometry(0.18, 22),
         new THREE.MeshBasicMaterial({ color: 0x071a11, transparent: true, opacity: 0.45, depthWrite: false })
@@ -1457,125 +1513,238 @@
       const trailHistory = [];
 
       // ============================================================
-      // 7. REFINED 3D ARTICULATED ATHLETES
+      // 7. HIGH-DETAIL 3D RACKET BUILDER & ARTICULATED ATHLETES
       // ============================================================
+      function buildDetailedRacket(accentHex) {
+        const racket = new THREE.Group();
+        const grip = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.021, 0.024, 0.21, 12),
+          new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.85 })
+        );
+        grip.position.y = 0.105; racket.add(grip);
+
+        const buttCap = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.025, 0.025, 0.02, 12),
+          new THREE.MeshStandardMaterial({ color: accentHex, roughness: 0.4 })
+        );
+        buttCap.position.y = 0.0; racket.add(buttCap);
+
+        const cone = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.011, 0.021, 0.065, 12),
+          new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.35, metalness: 0.3 })
+        );
+        cone.position.y = 0.235; racket.add(cone);
+
+        const shaft = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.0085, 0.0095, 0.32, 10),
+          new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.72, roughness: 0.22 })
+        );
+        shaft.position.y = 0.41; racket.add(shaft);
+
+        const tJoint = new THREE.Mesh(
+          new THREE.SphereGeometry(0.016, 10, 10),
+          new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.6, roughness: 0.3 })
+        );
+        tJoint.position.y = 0.56; racket.add(tJoint);
+
+        const frame = new THREE.Mesh(
+          new THREE.TorusGeometry(0.15, 0.015, 12, 28),
+          new THREE.MeshStandardMaterial({ color: accentHex, metalness: 0.55, roughness: 0.25 })
+        );
+        frame.scale.set(0.86, 1.16, 1); frame.position.y = 0.73; frame.castShadow = true; racket.add(frame);
+
+        const strings = new THREE.Mesh(
+          new THREE.CircleGeometry(0.14, 24),
+          new THREE.MeshBasicMaterial({ map: stringBedTex, transparent: true, opacity: 0.68, side: THREE.DoubleSide })
+        );
+        strings.scale.set(0.86, 1.16, 1); strings.position.y = 0.73; racket.add(strings);
+
+        return racket;
+      }
+
+      // First-Person Racket View-Model (attached to camera in FP mode!)
+      const fpRacketGroup = new THREE.Group();
+      const fpArmMesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.042, 0.048, 0.34, 12),
+        new THREE.MeshStandardMaterial({ color: 0xefc19a, roughness: 0.6 })
+      );
+      fpArmMesh.position.set(0, -0.16, 0);
+      fpRacketGroup.add(fpArmMesh);
+      const fpWrist = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.045, 0.045, 0.06, 12),
+        new THREE.MeshStandardMaterial({ color: 0x157347, roughness: 0.45 })
+      );
+      fpWrist.position.set(0, -0.02, 0);
+      fpRacketGroup.add(fpWrist);
+      const fpRacket = buildDetailedRacket(0x157347);
+      fpRacket.position.set(0, 0.02, 0);
+      fpRacketGroup.add(fpRacket);
+      fpRacketGroup.visible = false;
+      camera.add(fpRacketGroup);
+      scene.add(camera);
+
       function createPlayer(jerseyHex, stripeHex, shortsHex, accentHex, numberText, isPlayer) {
         const root = new THREE.Group();
-        const skinMat = new THREE.MeshStandardMaterial({ color: 0xefc19a, roughness: 0.62 });
-        const jerseyMat = new THREE.MeshStandardMaterial({ map: createJerseyTexture(jerseyHex, stripeHex, numberText), roughness: 0.58 });
-        const shortsMat = new THREE.MeshStandardMaterial({ color: shortsHex, roughness: 0.72 });
-        const accentMat = new THREE.MeshStandardMaterial({ color: accentHex, roughness: 0.42 });
-        const sockMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.75 });
-        const shoeMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.45 });
-        const soleMat = new THREE.MeshStandardMaterial({ color: accentHex, roughness: 0.6 });
-        const hairMat = new THREE.MeshStandardMaterial({ color: isPlayer ? 0x1e293b : 0x27201c, roughness: 0.8 });
+        const skinMat = new THREE.MeshStandardMaterial({ color: 0xefc19a, roughness: 0.58 });
+        const jerseyMat = new THREE.MeshStandardMaterial({ map: createJerseyTexture(jerseyHex, stripeHex, numberText), roughness: 0.55 });
+        const shortsMat = new THREE.MeshStandardMaterial({ color: shortsHex, roughness: 0.68 });
+        const accentMat = new THREE.MeshStandardMaterial({ color: accentHex, roughness: 0.38, metalness: 0.15 });
+        const sockMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.72 });
+        const shoeMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.42 });
+        const soleMat = new THREE.MeshStandardMaterial({ color: accentHex, roughness: 0.58 });
+        const hairMat = new THREE.MeshStandardMaterial({ color: isPlayer ? 0x1e293b : 0x261d18, roughness: 0.75 });
+        const eyeMat  = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.2 });
+
+        // Soft contact shadow under athlete
+        const contactShadow = new THREE.Mesh(
+          new THREE.CircleGeometry(0.42, 24),
+          new THREE.MeshBasicMaterial({ color: 0x071a11, transparent: true, opacity: 0.28, depthWrite: false })
+        );
+        contactShadow.rotation.x = -Math.PI / 2;
+        contactShadow.position.y = 0.012;
+        root.add(contactShadow);
 
         function makeLeg(xOff) {
           const hip = new THREE.Group();
-          hip.position.set(xOff, 0.78, 0);
-          const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.088, 0.072, 0.36, 12), shortsMat);
-          thigh.position.y = -0.18; thigh.castShadow = true; hip.add(thigh);
+          hip.position.set(xOff, 0.80, 0);
+
+          const hipJoint = new THREE.Mesh(new THREE.SphereGeometry(0.088, 12, 12), shortsMat);
+          hip.add(hipJoint);
+
+          const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.090, 0.072, 0.37, 14), shortsMat);
+          thigh.position.y = -0.185; thigh.castShadow = true; hip.add(thigh);
 
           const knee = new THREE.Group();
-          knee.position.set(0, -0.36, 0); hip.add(knee);
+          knee.position.set(0, -0.37, 0); hip.add(knee);
 
-          const calf = new THREE.Mesh(new THREE.CylinderGeometry(0.064, 0.048, 0.32, 12), skinMat);
-          calf.position.y = -0.16; calf.castShadow = true; knee.add(calf);
+          const kneeCap = new THREE.Mesh(new THREE.SphereGeometry(0.064, 10, 10), skinMat);
+          knee.add(kneeCap);
 
-          const sock = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.048, 0.10, 10), sockMat);
-          sock.position.y = -0.32; knee.add(sock);
+          const calf = new THREE.Mesh(new THREE.CylinderGeometry(0.066, 0.048, 0.33, 14), skinMat);
+          calf.position.y = -0.165; calf.castShadow = true; knee.add(calf);
 
-          const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.135, 0.085, 0.27), shoeMat);
-          shoe.position.set(0, -0.38, isPlayer ? -0.045 : 0.045); shoe.castShadow = true; knee.add(shoe);
+          const sock = new THREE.Mesh(new THREE.CylinderGeometry(0.054, 0.049, 0.11, 12), sockMat);
+          sock.position.y = -0.33; knee.add(sock);
 
-          const sole = new THREE.Mesh(new THREE.BoxGeometry(0.142, 0.025, 0.28), soleMat);
-          sole.position.set(0, -0.415, isPlayer ? -0.045 : 0.045); knee.add(sole);
+          const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.138, 0.088, 0.28), shoeMat);
+          shoe.position.set(0, -0.39, isPlayer ? -0.05 : 0.05); shoe.castShadow = true; knee.add(shoe);
+
+          const toeCap = new THREE.Mesh(new THREE.SphereGeometry(0.068, 10, 8), accentMat);
+          toeCap.scale.set(1.0, 0.58, 1.1);
+          toeCap.position.set(0, -0.40, isPlayer ? -0.16 : 0.16);
+          knee.add(toeCap);
+
+          const sole = new THREE.Mesh(new THREE.BoxGeometry(0.145, 0.026, 0.29), soleMat);
+          sole.position.set(0, -0.425, isPlayer ? -0.05 : 0.05); knee.add(sole);
 
           root.add(hip);
           return { hip, knee };
         }
 
-        const leftLeg = makeLeg(-0.135);
-        const rightLeg = makeLeg(0.135);
+        const leftLeg = makeLeg(-0.14);
+        const rightLeg = makeLeg(0.14);
 
         const body = new THREE.Group();
-        body.position.y = 0.78;
+        body.position.y = 0.80;
         root.add(body);
 
-        const pelvis = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.21, 0.20, 14), shortsMat);
+        const pelvis = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.215, 0.21, 16), shortsMat);
         pelvis.position.y = 0.08; pelvis.castShadow = true; body.add(pelvis);
 
-        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.245, 0.19, 0.56, 16), jerseyMat);
-        torso.position.y = 0.46; torso.rotation.y = isPlayer ? Math.PI : 0; torso.castShadow = true; body.add(torso);
+        // Sculpted athletic V-taper torso
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.255, 0.185, 0.57, 18), jerseyMat);
+        torso.position.y = 0.465; torso.rotation.y = isPlayer ? Math.PI : 0; torso.castShadow = true; body.add(torso);
 
-        const collar = new THREE.Mesh(new THREE.TorusGeometry(0.10, 0.022, 8, 16), accentMat);
-        collar.rotation.x = Math.PI / 2; collar.position.y = 0.74; body.add(collar);
+        // Athletic shoulder deltoid caps
+        [-0.255, 0.255].forEach(sx => {
+          const delt = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 12), accentMat);
+          delt.position.set(sx, 0.69, 0);
+          body.add(delt);
+        });
 
-        const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.072, 0.12, 10), skinMat);
-        neck.position.y = 0.79; body.add(neck);
+        const collar = new THREE.Mesh(new THREE.TorusGeometry(0.102, 0.022, 8, 18), accentMat);
+        collar.rotation.x = Math.PI / 2; collar.position.y = 0.745; body.add(collar);
 
-        const head = new THREE.Mesh(new THREE.SphereGeometry(0.16, 20, 18), skinMat);
-        head.position.y = 0.96; head.castShadow = true; body.add(head);
+        // Neck & Detailed Sculpted Head
+        const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.060, 0.072, 0.13, 12), skinMat);
+        neck.position.y = 0.80; body.add(neck);
 
-        const hair = new THREE.Mesh(new THREE.SphereGeometry(0.168, 18, 14, 0, Math.PI * 2, 0, Math.PI * 0.56), hairMat);
-        hair.position.y = 0.98; body.add(hair);
+        const headGroup = new THREE.Group();
+        headGroup.position.y = 0.97;
+        body.add(headGroup);
 
-        const headband = new THREE.Mesh(new THREE.TorusGeometry(0.158, 0.018, 8, 22), accentMat);
-        headband.rotation.x = Math.PI / 2 - 0.12; headband.position.set(0, 1.01, 0); body.add(headband);
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.158, 22, 20), skinMat);
+        head.scale.set(0.95, 1.06, 0.98); head.castShadow = true; headGroup.add(head);
 
+        // Ears
+        [-0.15, 0.15].forEach(ex => {
+          const ear = new THREE.Mesh(new THREE.SphereGeometry(0.028, 8, 8), skinMat);
+          ear.position.set(ex, 0.0, 0); headGroup.add(ear);
+        });
+
+        // Subtle facial features facing forward (-Z in player local space)
+        const faceDir = -1;
+        [-0.052, 0.052].forEach(ex => {
+          const eye = new THREE.Mesh(new THREE.SphereGeometry(0.015, 8, 8), eyeMat);
+          eye.position.set(ex, 0.015, faceDir * 0.142); headGroup.add(eye);
+          const brow = new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.008, 0.012), hairMat);
+          brow.position.set(ex, 0.044, faceDir * 0.144); headGroup.add(brow);
+        });
+
+        const hair = new THREE.Mesh(new THREE.SphereGeometry(0.165, 20, 16, 0, Math.PI * 2, 0, Math.PI * 0.56), hairMat);
+        hair.scale.set(0.97, 1.05, 1.0); hair.position.y = 0.02; headGroup.add(hair);
+
+        const headband = new THREE.Mesh(new THREE.TorusGeometry(0.156, 0.018, 8, 24), accentMat);
+        headband.rotation.x = Math.PI / 2 - 0.10; headband.position.set(0, 0.045, 0); headGroup.add(headband);
+
+        // Articulated Left Arm (Shoulder + Elbow + Forearm + Hand)
         const leftArm = new THREE.Group();
-        leftArm.position.set(-0.295, 0.68, 0);
-        const lSleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.062, 0.16, 10), accentMat);
+        leftArm.position.set(-0.30, 0.69, 0);
+        const lSleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.070, 0.062, 0.16, 12), accentMat);
         lSleeve.position.y = -0.06; leftArm.add(lSleeve);
-        const lArmMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.044, 0.44, 10), skinMat);
-        lArmMesh.position.y = -0.32; lArmMesh.castShadow = true; leftArm.add(lArmMesh);
-        leftArm.rotation.z = 0.30;
+        const lUpper = new THREE.Mesh(new THREE.CylinderGeometry(0.054, 0.048, 0.25, 12), skinMat);
+        lUpper.position.y = -0.19; lUpper.castShadow = true; leftArm.add(lUpper);
+
+        const leftElbow = new THREE.Group();
+        leftElbow.position.set(0, -0.31, 0); leftArm.add(leftElbow);
+        const lFore = new THREE.Mesh(new THREE.CylinderGeometry(0.046, 0.038, 0.23, 12), skinMat);
+        lFore.position.y = -0.11; lFore.castShadow = true; leftElbow.add(lFore);
+        const lHand = new THREE.Mesh(new THREE.SphereGeometry(0.038, 10, 10), skinMat);
+        lHand.position.y = -0.23; leftElbow.add(lHand);
         body.add(leftArm);
 
+        // Articulated Right Arm (Shoulder + Elbow + Forearm + Wrist + Detailed Racket)
         const rightArm = new THREE.Group();
-        rightArm.position.set(0.295, 0.68, 0);
-        const rSleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.062, 0.16, 10), accentMat);
+        rightArm.position.set(0.30, 0.69, 0);
+        const rSleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.070, 0.062, 0.16, 12), accentMat);
         rSleeve.position.y = -0.06; rightArm.add(rSleeve);
-        const rUpper = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.050, 0.26, 10), skinMat);
+        const rUpper = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.050, 0.26, 12), skinMat);
         rUpper.position.y = -0.20; rUpper.castShadow = true; rightArm.add(rUpper);
 
         const rightElbow = new THREE.Group();
-        rightElbow.position.set(0, -0.32, 0);
-        rightArm.add(rightElbow);
-
-        const rFore = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.040, 0.24, 10), skinMat);
+        rightElbow.position.set(0, -0.32, 0); rightArm.add(rightElbow);
+        const rFore = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.040, 0.24, 12), skinMat);
         rFore.position.y = -0.11; rFore.castShadow = true; rightElbow.add(rFore);
-        const wristband = new THREE.Mesh(new THREE.CylinderGeometry(0.046, 0.044, 0.055, 10), accentMat);
+        const wristband = new THREE.Mesh(new THREE.CylinderGeometry(0.046, 0.044, 0.055, 12), accentMat);
         wristband.position.y = -0.21; rightElbow.add(wristband);
+        const rHand = new THREE.Mesh(new THREE.SphereGeometry(0.040, 10, 10), skinMat);
+        rHand.position.y = -0.24; rightElbow.add(rHand);
 
-        const racket = new THREE.Group();
-        racket.position.set(0, -0.24, 0);
-        racket.rotation.x = isPlayer ? -Math.PI / 2.2 : Math.PI / 2.2;
-        const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.024, 0.20, 10), new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.85 }));
-        grip.position.y = 0.10; racket.add(grip);
-        const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.021, 0.06, 10), new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.4 }));
-        cone.position.y = 0.22; racket.add(cone);
-        const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.0085, 0.010, 0.32, 8), new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.65, roughness: 0.28 }));
-        shaft.position.y = 0.39; racket.add(shaft);
-        const frame = new THREE.Mesh(new THREE.TorusGeometry(0.148, 0.015, 10, 26), new THREE.MeshStandardMaterial({ color: accentHex, metalness: 0.45, roughness: 0.3 }));
-        frame.scale.set(0.86, 1.16, 1); frame.position.y = 0.72; frame.castShadow = true; racket.add(frame);
-        const strings = new THREE.Mesh(new THREE.CircleGeometry(0.138, 22), new THREE.MeshBasicMaterial({ map: stringBedTex, transparent: true, opacity: 0.65, side: THREE.DoubleSide }));
-        strings.scale.set(0.86, 1.16, 1); strings.position.y = 0.72; racket.add(strings);
-
+        const racket = buildDetailedRacket(accentHex);
+        racket.position.set(0, -0.25, 0);
+        racket.rotation.x = -Math.PI / 2.2;
         rightElbow.add(racket);
         body.add(rightArm);
 
         scene.add(root);
         return {
-          root, body, leftLeg, rightLeg, leftArm, rightArm, rightElbow,
+          root, body, headGroup, leftLeg, rightLeg, leftArm, leftElbow, rightArm, rightElbow, racket, contactShadow,
           x: 0, z: isPlayer ? 4.6 : -4.6, y: 0,
           vx: 0, vz: 0, vy: 0,
-          swingTimer: 0, swingType: 'clear',
+          swingTimer: 0, swingDur: 0.34, swingType: 'clear',
           dashTimer: 0, dashCooldown: 0, dashDirX: 0, dashDirZ: 0,
-          // Anti-spam penalty state
-          spamHeat: 0,
-          lastPressTime: 0,
-          lockoutTimer: 0,
+          celebrateTimer: 0,
+          spamHeat: 0, lastPressTime: 0, lockoutTimer: 0,
           walkCycle: 0
         };
       }
@@ -1584,11 +1753,11 @@
       const ai     = createPlayer('#1d4ed8', '#d97706', 0x0f172a, 0xd97706, '07', false);
 
       // ============================================================
-      // 8. GAME STATE, ANTI-SPAM PENALTY & PVP NETWORKING
+      // 8. GAME STATE, ANTI-SPAM & PVP NETWORKING
       // ============================================================
       const state = {
         mode: 'menu',
-        matchType: 'ai',      // 'ai' | 'pvp'
+        matchType: 'ai',
         paused: false,
         difficulty: 'pro',
         targetPoints: 11,
@@ -1599,6 +1768,7 @@
         rallyCount: 0,
         lastHitter: null,
         pointTimer: 0,
+        crowdCheerTimer: 0,
         aiServeTimer: 0,
         aiReactionTimer: 0,
         aiTargetX: 0,
@@ -1610,21 +1780,13 @@
         shuttle: {
           x: 0, y: 1.2, z: 3.8,
           vx: 0, vy: 0, vz: 0,
-          active: false,
-          fastTrail: false,
-          spin: 0
+          active: false, fastTrail: false, spin: 0
         }
       };
 
       const pvp = {
-        ws: null,
-        side: 0,              // 1 or 2
-        roomId: '',
-        searching: false,
-        remoteTargetX: 0,
-        remoteTargetY: 0,
-        remoteTargetZ: -4.6,
-        lastSyncTime: 0
+        ws: null, side: 0, roomId: '', searching: false,
+        remoteTargetX: 0, remoteTargetY: 0, remoteTargetZ: -4.6, lastSyncTime: 0
       };
 
       const keys = {};
@@ -1739,15 +1901,11 @@
           ai.z = -3.25;
           player.x = rightSide ? 1.45 : -1.45;
           player.z = 4.2;
-          if (state.matchType === 'ai') state.aiServeTimer = 0.88;
+          if (state.matchType === 'ai') state.aiServeTimer = 0.78;
         }
-        pvp.remoteTargetX = ai.x;
-        pvp.remoteTargetY = 0;
-        pvp.remoteTargetZ = ai.z;
-
-        player.y = 0; player.vy = 0; player.dashTimer = 0;
-        player.spamHeat = 0; player.lockoutTimer = 0;
-        ai.y = 0; ai.vy = 0;
+        pvp.remoteTargetX = ai.x; pvp.remoteTargetY = 0; pvp.remoteTargetZ = ai.z;
+        player.y = 0; player.vy = 0; player.dashTimer = 0; player.spamHeat = 0; player.lockoutTimer = 0;
+        ai.y = 0; ai.vy = 0; ai.dashTimer = 0;
 
         positionShuttleForServe();
         updateScoreUI();
@@ -1756,13 +1914,9 @@
       function positionShuttleForServe() {
         const s = state.shuttle;
         if (state.server === 'player') {
-          s.x = player.x + 0.28;
-          s.y = 1.15;
-          s.z = player.z - 0.38;
+          s.x = player.x + 0.28; s.y = 1.15; s.z = player.z - 0.38;
         } else {
-          s.x = ai.x - 0.28;
-          s.y = 1.15;
-          s.z = ai.z + 0.38;
+          s.x = ai.x - 0.28; s.y = 1.15; s.z = ai.z + 0.38;
         }
         s.vx = 0; s.vy = 0; s.vz = 0;
       }
@@ -1782,6 +1936,12 @@
         }
       }
 
+      function triggerSwing(actor, type, dur) {
+        actor.swingType = type;
+        actor.swingDur = dur || 0.34;
+        actor.swingTimer = actor.swingDur;
+      }
+
       function executeServe(who) {
         const s = state.shuttle;
         const isPlayer = (who === 'player');
@@ -1791,16 +1951,18 @@
 
         let tx = isPlayer ? (rightSide ? -1.55 : 1.55) : (rightSide ? 1.55 : -1.55);
         tx += (Math.random() - 0.5) * 0.65;
-        const tz = isPlayer ? (-4.5 - Math.random() * 1.6) : (4.5 + Math.random() * 1.6);
+        // AI mixes short low serves & high deep flick serves on Pro/Champ!
+        const isShortServe = !isPlayer && Math.random() < (DIFF_CONFIG[state.difficulty].tactical * 0.5);
+        const tz = isPlayer
+          ? (-4.5 - Math.random() * 1.6)
+          : (isShortServe ? (2.6 + Math.random() * 0.8) : (4.8 + Math.random() * 1.8));
+        const fTime = isShortServe ? 0.96 : 1.38;
 
-        const vel = solveBallistic(s.x, s.y, s.z, tx, tz, 1.38, AIR_DRAG * 1.12);
+        const vel = solveBallistic(s.x, s.y, s.z, tx, tz, fTime, AIR_DRAG * 1.12);
         s.vx = vel.vx; s.vy = vel.vy; s.vz = vel.vz;
-        s.active = true;
-        s.fastTrail = false;
-        s.spin = 0;
+        s.active = true; s.fastTrail = false; s.spin = 0;
 
-        actor.swingTimer = 0.30;
-        actor.swingType = 'clear';
+        triggerSwing(actor, isShortServe ? 'drop' : 'clear', 0.32);
         state.mode = 'rally';
         state.lastHitter = who;
         state.rallyCount = 1;
@@ -1827,28 +1989,18 @@
         if (keys['KeyD'] || keys['ArrowRight']) mx += 1;
         if (keys['KeyW'] || keys['ArrowUp']) mz -= 1;
         if (keys['KeyS'] || keys['ArrowDown']) mz += 1;
-        if (joy.active && Math.hypot(joy.dx, joy.dz) > 0.15) {
-          mx = joy.dx; mz = joy.dz;
-        }
-        // No auto-aim assist: default forward burst if no direction held
+        if (joy.active && Math.hypot(joy.dx, joy.dz) > 0.15) { mx = joy.dx; mz = joy.dz; }
         const mag = Math.hypot(mx, mz);
-        if (mag < 0.08) {
-          mx = 0; mz = -1;
-        } else {
-          mx /= mag; mz /= mag;
-        }
+        if (mag < 0.08) { mx = 0; mz = -1; } else { mx /= mag; mz /= mag; }
 
         player.dashDirX = mx;
         player.dashDirZ = mz;
-        player.dashTimer = 0.22;
-        player.dashCooldown = 1.10;
+        player.dashTimer = 0.23;
+        player.dashCooldown = 1.08;
         SFX.playDash();
         haptic(18);
       }
 
-      // ============================================================
-      // 9. SHOT EXECUTION + ANTI-SPAM PENALTY SYSTEM
-      // ============================================================
       function attemptPlayerShot(shotType) {
         if (state.paused) return;
         SFX.init();
@@ -1860,7 +2012,6 @@
         }
         if (state.mode !== 'rally') return;
 
-        // If currently in spam lockout, punish further mashing!
         const now = performance.now() / 1000;
         if (player.lockoutTimer > 0) {
           player.spamHeat = Math.min(100, player.spamHeat + 18);
@@ -1873,23 +2024,16 @@
 
         const dtPress = now - player.lastPressTime;
         player.lastPressTime = now;
-
-        // Rapid re-press builds spam heat
-        if (dtPress < 0.58) {
-          player.spamHeat = Math.min(100, player.spamHeat + 28);
-        }
+        if (dtPress < 0.58) player.spamHeat = Math.min(100, player.spamHeat + 28);
 
         const s = state.shuttle;
         const dx = s.x - player.x;
         const dz = s.z - player.z;
         const distXZ = Math.hypot(dx, dz);
-        const reach = player.dashTimer > 0 ? 2.22 : 1.88;
+        const reach = player.dashTimer > 0 ? 2.24 : 1.88;
 
-        // Whiff check (not your turn OR shuttle out of reach)
         if (state.lastHitter === 'player' || distXZ > reach || s.y > 3.45 || s.z < 0.05) {
-          player.swingTimer = 0.28;
-          player.swingType = shotType;
-          // Whiffing adds heavy spam heat & recovery penalty!
+          triggerSwing(player, shotType, 0.30);
           player.spamHeat = Math.min(100, player.spamHeat + 36);
           if (player.spamHeat >= 65) {
             player.lockoutTimer = 0.58;
@@ -1902,7 +2046,6 @@
           return;
         }
 
-        // Valid hit! Check if player is overheated (mishit penalty!)
         const isOverheated = player.spamHeat >= 58;
         const penaltyScatter = isOverheated ? (Math.random() - 0.5) * 3.1 : 0;
 
@@ -1911,38 +2054,29 @@
         if (keys['KeyD'] || keys['ArrowRight']) aimDir += 1;
         if (joy.active && Math.abs(joy.dx) > 0.22) aimDir = Math.sign(joy.dx);
 
-        let tx = aimDir !== 0
-          ? aimDir * (2.35 + Math.random() * 0.55)
-          : (Math.random() - 0.5) * 4.6;
+        let tx = aimDir !== 0 ? aimDir * (2.35 + Math.random() * 0.55) : (Math.random() - 0.5) * 4.6;
         tx += penaltyScatter;
-
-        if (!isOverheated) {
-          tx = Math.max(-HALF_W + 0.22, Math.min(HALF_W - 0.22, tx));
-        }
+        if (!isOverheated) tx = Math.max(-HALF_W + 0.22, Math.min(HALF_W - 0.22, tx));
 
         let tz, flightTime;
         let actualType = shotType;
         let spinVal = 0;
 
-        if (shotType === 'smash' && s.y < 1.55) {
-          actualType = 'drive';
-        }
+        if (shotType === 'smash' && s.y < 1.55) actualType = 'drive';
 
         if (actualType === 'smash') {
           tz = -3.2 - Math.random() * 3.0;
           flightTime = isOverheated ? 0.82 : 0.48;
-          player.vy = isOverheated ? 2.1 : 4.2;
+          player.vy = isOverheated ? 2.1 : 4.3;
           if (!isOverheated) state.stats.smashes++;
         } else if (actualType === 'drive') {
           tz = -5.2 - Math.random() * 1.8;
           flightTime = isOverheated ? 0.92 : 0.68;
         } else if (actualType === 'flick') {
-          // Deceptive flat push to deep corner
           tz = -6.2 - Math.random() * 1.5;
-          flightTime = 0.82;
-          if (aimDir === 0) tx = (ai.x > 0 ? -2.65 : 2.65) + penaltyScatter;
+          flightTime = 0.80;
+          if (aimDir === 0) tx = (ai.x > 0 ? -2.75 : 2.75) + penaltyScatter;
         } else if (actualType === 'net') {
-          // Ultra-tight tumbling net shot
           tz = -0.65 - Math.random() * 0.65;
           flightTime = 0.66;
           spinVal = 18;
@@ -1953,38 +2087,26 @@
           tz = -7.0 - Math.random() * 1.05;
           flightTime = 1.82;
         } else {
-          // Clear
           tz = -6.1 - Math.random() * 1.55;
           flightTime = 1.52;
         }
 
-        // Overheated shots can sail long out-of-bounds!
-        if (isOverheated) {
-          tz -= Math.random() * 1.45;
-        }
+        if (isOverheated) tz -= Math.random() * 1.45;
 
         const vel = solveBallistic(s.x, s.y, s.z, tx, tz, flightTime, AIR_DRAG * 1.12);
-        if (actualType === 'lift') {
-          vel.vy = Math.max(vel.vy, 10.4);
-        } else if (actualType === 'net') {
-          vel.vy = Math.max(vel.vy, 3.8);
-        } else if (actualType !== 'smash' && actualType !== 'drive' && s.y < 1.4 && vel.vy < 5.6) {
-          vel.vy = Math.max(vel.vy, 5.8);
-        }
+        if (actualType === 'lift') vel.vy = Math.max(vel.vy, 10.4);
+        else if (actualType === 'net') vel.vy = Math.max(vel.vy, 3.8);
+        else if (actualType !== 'smash' && actualType !== 'drive' && s.y < 1.4 && vel.vy < 5.6) vel.vy = Math.max(vel.vy, 5.8);
 
-        s.vx = vel.vx;
-        s.vy = vel.vy;
-        s.vz = vel.vz;
+        s.vx = vel.vx; s.vy = vel.vy; s.vz = vel.vz;
         s.fastTrail = (!isOverheated && (actualType === 'smash' || actualType === 'drive' || actualType === 'flick'));
         s.spin = spinVal;
 
-        player.swingTimer = 0.32;
-        player.swingType = actualType;
+        triggerSwing(player, actualType, actualType === 'smash' ? 0.40 : (actualType === 'flick' ? 0.38 : 0.34));
         state.lastHitter = 'player';
         state.rallyCount++;
         if (state.rallyCount > state.stats.longestRally) state.stats.longestRally = state.rallyCount;
 
-        // Clean hit cools down spam heat slightly; overheated hit still triggers brief stagger
         if (isOverheated) {
           player.lockoutTimer = 0.34;
           SFX.playHit(actualType, true);
@@ -2004,8 +2126,7 @@
           else if (actualType === 'net') { haptic(12); showToast('搓網 NET SPIN', ''); }
         }
 
-        // Deceptive flick adds extra reaction delay to AI
-        const extraDelay = (actualType === 'flick' && !isOverheated) ? 0.22 : 0;
+        const extraDelay = (actualType === 'flick' && !isOverheated) ? 0.16 : 0;
         state.aiReactionTimer = DIFF_CONFIG[state.difficulty].react + extraDelay;
         updateScoreUI();
 
@@ -2014,74 +2135,86 @@
             type: 'shot',
             x: s.x, y: s.y, z: s.z,
             vx: s.vx, vy: s.vy, vz: s.vz,
-            shotType: actualType,
-            fastTrail: s.fastTrail,
-            spin: s.spin,
-            kmh,
-            isServe: false
+            shotType: actualType, fastTrail: s.fastTrail, spin: s.spin, kmh, isServe: false
           });
         }
       }
 
+      // ============================================================
+      // 9. REINFORCED TACTICAL AI ENGINE
+      // ============================================================
       function executeAiShot() {
         const s = state.shuttle;
         const cfg = DIFF_CONFIG[state.difficulty];
 
+        // Evaluate player vulnerability (court position + recovery lockout)
+        const playerDeep = player.z > 5.4;
+        const playerNet  = player.z < 2.9;
+        const playerStunned = player.lockoutTimer > 0;
+
         let shotType = 'clear';
-        if (s.y > 1.85 && s.z > -5.6 && Math.random() < cfg.smashChance) {
+        if (s.y > 1.72 && s.z > -6.0 && (Math.random() < cfg.smashChance || playerStunned)) {
           shotType = 'smash';
-        } else if (s.z > -2.3 && Math.random() < 0.35) {
-          shotType = Math.random() < 0.55 ? 'net' : 'lift';
-        } else if (s.y > 1.3 && s.y < 1.95 && Math.random() < 0.28) {
-          shotType = Math.random() < 0.5 ? 'drive' : 'flick';
-        } else if (player.z > 5.0 && Math.random() < 0.52) {
-          shotType = 'drop';
-        } else if (player.z < 2.8) {
-          shotType = 'lift';
+        } else if (playerDeep && Math.random() < cfg.tactical * 0.78) {
+          shotType = s.z > -3.0 ? 'net' : 'drop';
+        } else if (playerNet && Math.random() < cfg.tactical * 0.85) {
+          shotType = Math.random() < 0.55 ? 'flick' : 'lift';
+        } else if (s.y > 1.25 && s.y < 1.9 && Math.random() < cfg.tactical * 0.45) {
+          shotType = Math.random() < 0.55 ? 'drive' : 'flick';
+        } else if (s.z > -2.4 && Math.random() < 0.55) {
+          shotType = Math.random() < 0.6 ? 'net' : 'lift';
         } else {
-          shotType = Math.random() < 0.36 ? 'drop' : 'clear';
+          shotType = Math.random() < 0.40 ? 'drop' : 'clear';
         }
 
-        let tx = player.x > 0 ? (-1.9 - Math.random() * 0.95) : (1.9 + Math.random() * 0.95);
-        tx += (Math.random() - 0.5) * cfg.error * 1.5;
-        tx = Math.max(-HALF_W + 0.20, Math.min(HALF_W - 0.20, tx));
+        // Target the open sideline furthest from the player!
+        const openSide = player.x >= 0 ? -1 : 1;
+        let tx = openSide * (2.35 + Math.random() * (0.68 * cfg.tactical));
+        tx += (Math.random() - 0.5) * cfg.error * 1.4;
+        tx = Math.max(-HALF_W + 0.16, Math.min(HALF_W - 0.16, tx));
 
         let tz, flightTime;
         if (shotType === 'smash') {
-          tz = 3.6 + Math.random() * 2.8;
-          flightTime = 0.56;
-          ai.vy = 3.5;
-        } else if (shotType === 'drive' || shotType === 'flick') {
-          tz = 5.0 + Math.random() * 1.9;
-          flightTime = 0.74;
+          tz = 3.4 + Math.random() * 2.8;
+          flightTime = 0.47 + (1 - cfg.tactical) * 0.14;
+          ai.vy = 4.1;
+        } else if (shotType === 'drive') {
+          tz = 5.2 + Math.random() * 1.9;
+          flightTime = 0.66;
+        } else if (shotType === 'flick') {
+          tz = 6.5 + Math.random() * 1.35;
+          flightTime = 0.78;
         } else if (shotType === 'net') {
-          tz = 0.95 + Math.random() * 0.75;
-          flightTime = 0.72;
+          tz = 0.75 + Math.random() * 0.65;
+          flightTime = 0.66;
         } else if (shotType === 'drop') {
-          tz = 1.65 + Math.random() * 1.55;
-          flightTime = 0.96;
+          tz = 1.45 + Math.random() * 1.45;
+          flightTime = 0.88;
         } else if (shotType === 'lift') {
-          tz = 6.6 + Math.random() * 1.1;
-          flightTime = 1.76;
+          tz = 7.0 + Math.random() * 0.95;
+          flightTime = 1.72;
         } else {
-          tz = 5.9 + Math.random() * 1.6;
-          flightTime = 1.54;
+          tz = 6.2 + Math.random() * 1.5;
+          flightTime = 1.48;
         }
 
         const vel = solveBallistic(s.x, s.y, s.z, tx, tz, flightTime, AIR_DRAG * 1.12);
+        if (shotType === 'lift') vel.vy = Math.max(vel.vy, 10.1);
+        else if (shotType === 'net') vel.vy = Math.max(vel.vy, 3.8);
+
         s.vx = vel.vx; s.vy = vel.vy; s.vz = vel.vz;
         s.fastTrail = (shotType === 'smash' || shotType === 'drive' || shotType === 'flick');
-        s.spin = shotType === 'net' ? 16 : 0;
+        s.spin = shotType === 'net' ? 18 : 0;
 
-        ai.swingTimer = 0.32;
-        ai.swingType = shotType;
+        triggerSwing(ai, shotType, shotType === 'smash' ? 0.40 : 0.34);
         state.lastHitter = 'ai';
         state.rallyCount++;
         if (state.rallyCount > state.stats.longestRally) state.stats.longestRally = state.rallyCount;
 
         SFX.playHit(shotType, false);
-        const kmh = updateSpeedDisplay(s.vx, s.vy, s.vz, shotType === 'smash' ? 2.55 : 1.9);
-        if (shotType === 'smash') showToast('對手殺球 · ' + kmh + ' km/h', '');
+        const kmh = updateSpeedDisplay(s.vx, s.vy, s.vz, shotType === 'smash' ? 2.62 : 1.95);
+        if (shotType === 'smash') showToast('對手跳殺 · ' + kmh + ' km/h', '');
+        else if (shotType === 'flick') showToast('對手假推變線', '');
         updateScoreUI();
       }
 
@@ -2090,8 +2223,12 @@
         state.mode = 'point_over';
         state.shuttle.active = false;
         state.pointTimer = 1.55;
+        state.crowdCheerTimer = 1.4;
         state.server = winner;
         state.score[winner]++;
+
+        if (winner === 'player') player.celebrateTimer = 1.25;
+        else ai.celebrateTimer = 1.25;
 
         if (state.matchType === 'pvp' && !fromNetwork) {
           pvpSend({ type: 'point', winnerIsMe: (winner === 'player'), reason: reasonText });
@@ -2147,10 +2284,8 @@
 
       function startNewMatch(type, firstServer) {
         state.matchType = type || 'ai';
-        state.score.player = 0;
-        state.score.ai = 0;
-        state.sets.player = 0;
-        state.sets.ai = 0;
+        state.score.player = 0; state.score.ai = 0;
+        state.sets.player = 0; state.sets.ai = 0;
         state.stats = { peakSpeed: 0, longestRally: 0, smashes: 0 };
         state.server = firstServer || 'player';
         state.paused = false;
@@ -2163,7 +2298,7 @@
       }
 
       // ============================================================
-      // 10. PVP ONLINE MATCHMAKING (CLOUDFLARE WORKERS WEBSOCKET)
+      // 10. PVP ONLINE MATCHMAKING
       // ============================================================
       const elPvpStats = document.getElementById('pvp-server-stats');
       const elPvpConn = document.getElementById('pvp-conn-state');
@@ -2185,17 +2320,11 @@
       }
 
       function closePvpSocket() {
-        pvp.searching = false;
-        pvp.side = 0;
-        pvp.roomId = '';
+        pvp.searching = false; pvp.side = 0; pvp.roomId = '';
         btnPvpCancel.style.display = 'none';
-        btnPvpQuick.disabled = false;
-        btnPvpRoom.disabled = false;
+        btnPvpQuick.disabled = false; btnPvpRoom.disabled = false;
         elPvpConn.textContent = '待命';
-        if (pvp.ws) {
-          try { pvp.ws.close(); } catch (_) {}
-          pvp.ws = null;
-        }
+        if (pvp.ws) { try { pvp.ws.close(); } catch (_) {} pvp.ws = null; }
       }
 
       function connectPvp(mode, roomCode) {
@@ -2207,55 +2336,38 @@
         const url = `${PVP_WS}?mode=${encodeURIComponent(mode)}&code=${encodeURIComponent(code)}&name=${encodeURIComponent(name)}&points=${state.targetPoints}`;
 
         pvp.searching = true;
-        btnPvpQuick.disabled = true;
-        btnPvpRoom.disabled = true;
+        btnPvpQuick.disabled = true; btnPvpRoom.disabled = true;
         btnPvpCancel.style.display = 'block';
         elPvpConn.textContent = '連線中…';
 
         try {
           const ws = new WebSocket(url);
           pvp.ws = ws;
-
-          ws.onopen = () => {
-            elPvpConn.textContent = mode === 'room' ? `等待好友 (${code})` : '排隊匹配中…';
-          };
-
+          ws.onopen = () => { elPvpConn.textContent = mode === 'room' ? `等待好友 (${code})` : '排隊匹配中…'; };
           ws.onmessage = evt => {
             let msg;
             try { msg = JSON.parse(evt.data); } catch (_) { return; }
-
             if (msg.type === 'waiting') {
               elPvpConn.textContent = msg.mode === 'room' ? `房間 ${msg.code} 等待加入` : '搜尋對手中…';
             } else if (msg.type === 'matched') {
-              pvp.searching = false;
-              pvp.side = msg.side;
-              pvp.roomId = msg.roomId || '';
+              pvp.searching = false; pvp.side = msg.side; pvp.roomId = msg.roomId || '';
               state.opponentName = msg.opponent || 'OPPONENT';
               state.targetPoints = msg.targetPoints || 11;
               btnPvpCancel.style.display = 'none';
-              btnPvpQuick.disabled = false;
-              btnPvpRoom.disabled = false;
+              btnPvpQuick.disabled = false; btnPvpRoom.disabled = false;
               elPvpConn.textContent = '已配對';
               startNewMatch('pvp', pvp.side === 1 ? 'player' : 'ai');
               showToast(`配對成功 · 對手 ${state.opponentName}`, 'point-player');
             } else if (msg.type === 'pos') {
-              // Mirror opponent position to top half of court
-              pvp.remoteTargetX = -msg.x;
-              pvp.remoteTargetY = msg.y || 0;
-              pvp.remoteTargetZ = -msg.z;
+              pvp.remoteTargetX = -msg.x; pvp.remoteTargetY = msg.y || 0; pvp.remoteTargetZ = -msg.z;
             } else if (msg.type === 'shot') {
-              // Mirror opponent shot
               const s = state.shuttle;
               s.x = -msg.x; s.y = msg.y; s.z = -msg.z;
               s.vx = -msg.vx; s.vy = msg.vy; s.vz = -msg.vz;
-              s.active = true;
-              s.fastTrail = !!msg.fastTrail;
-              s.spin = msg.spin || 0;
-              ai.swingTimer = 0.32;
-              ai.swingType = msg.shotType || 'clear';
-              if (msg.shotType === 'smash') ai.vy = 3.5;
-              state.mode = 'rally';
-              state.lastHitter = 'ai';
+              s.active = true; s.fastTrail = !!msg.fastTrail; s.spin = msg.spin || 0;
+              triggerSwing(ai, msg.shotType || 'clear', msg.shotType === 'smash' ? 0.40 : 0.34);
+              if (msg.shotType === 'smash') ai.vy = 4.0;
+              state.mode = 'rally'; state.lastHitter = 'ai';
               state.rallyCount = msg.isServe ? 1 : state.rallyCount + 1;
               if (state.rallyCount > state.stats.longestRally) state.stats.longestRally = state.rallyCount;
               SFX.playHit(msg.shotType || 'clear', false);
@@ -2267,8 +2379,7 @@
               updateScoreUI();
             } else if (msg.type === 'point') {
               const winner = msg.winnerIsMe ? 'ai' : 'player';
-              const txt = winner === 'player' ? '得分 · YOUR POINT' : '對手得分 · OPPONENT';
-              awardPoint(winner, txt, true);
+              awardPoint(winner, winner === 'player' ? '得分 · YOUR POINT' : '對手得分 · OPPONENT', true);
             } else if (msg.type === 'rematch_req') {
               startNewMatch('pvp', pvp.side === 1 ? 'player' : 'ai');
               showToast('對手發起再戰！', 'point-player');
@@ -2280,35 +2391,29 @@
               elResultOverlay.classList.add('hidden');
             }
           };
-
-          ws.onerror = () => {
-            elPvpConn.textContent = '連線失敗';
-            showToast('無法連線匹配伺服器', 'fault');
-          };
-
-          ws.onclose = () => {
-            if (pvp.searching) {
-              closePvpSocket();
-            }
-          };
+          ws.onerror = () => { elPvpConn.textContent = '連線失敗'; showToast('無法連線匹配伺服器', 'fault'); };
+          ws.onclose = () => { if (pvp.searching) closePvpSocket(); };
         } catch (_) {
           elPvpConn.textContent = '環境不支援連線';
-          pvp.searching = false;
-          btnPvpQuick.disabled = false;
-          btnPvpRoom.disabled = false;
+          pvp.searching = false; btnPvpQuick.disabled = false; btnPvpRoom.disabled = false;
           btnPvpCancel.style.display = 'none';
         }
       }
 
       // ============================================================
-      // 11. INPUT LISTENERS (KEYBOARD, MOUSE, FLOATING JOYSTICK, ARC)
+      // 11. INPUT LISTENERS
       // ============================================================
+      const btnCam = document.getElementById('btn-cam');
+      function cycleCameraMode() {
+        state.camIndex = (state.camIndex + 1) % CAM_MODES.length;
+        btnCam.textContent = CAM_MODES[state.camIndex].label;
+      }
+
       window.addEventListener('keydown', e => {
         if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
         keys[e.code] = true;
-        if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) {
-          e.preventDefault();
-        }
+        if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
+        if (e.code === 'KeyV' && !e.repeat) { cycleCameraMode(); return; }
         if (state.mode === 'menu' || state.mode === 'match_over') return;
         if (e.code === 'Escape') { togglePauseMenu(); return; }
         if (e.repeat) return;
@@ -2333,7 +2438,7 @@
       });
       renderer.domElement.addEventListener('contextmenu', e => e.preventDefault());
 
-      // Dynamic Floating Left-Half-Screen Joystick (zero idle hints)
+      // Dynamic Floating Left-Half-Screen Joystick
       const leftTouchZone = document.getElementById('left-touch-zone');
       const floatingJoy = document.getElementById('floating-joystick');
       const joyKnob = document.getElementById('joystick-knob');
@@ -2343,10 +2448,7 @@
         let dx = clientX - joy.originX;
         let dy = clientY - joy.originY;
         const dist = Math.hypot(dx, dy);
-        if (dist > JOY_MAX_R) {
-          dx = (dx / dist) * JOY_MAX_R;
-          dy = (dy / dist) * JOY_MAX_R;
-        }
+        if (dist > JOY_MAX_R) { dx = (dx / dist) * JOY_MAX_R; dy = (dy / dist) * JOY_MAX_R; }
         joy.dx = dx / JOY_MAX_R;
         joy.dz = dy / JOY_MAX_R;
         joyKnob.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
@@ -2355,10 +2457,8 @@
       leftTouchZone.addEventListener('pointerdown', e => {
         if (joy.active) return;
         SFX.init();
-        joy.active = true;
-        joy.id = e.pointerId;
-        joy.originX = e.clientX;
-        joy.originY = e.clientY;
+        joy.active = true; joy.id = e.pointerId;
+        joy.originX = e.clientX; joy.originY = e.clientY;
         joy.dx = 0; joy.dz = 0;
         leftTouchZone.setPointerCapture(e.pointerId);
         floatingJoy.style.left = joy.originX + 'px';
@@ -2366,11 +2466,9 @@
         joyKnob.style.transform = 'translate(-50%, -50%)';
         floatingJoy.classList.add('active');
       });
-
       leftTouchZone.addEventListener('pointermove', e => {
         if (joy.active && e.pointerId === joy.id) updateFloatingJoystick(e.clientX, e.clientY);
       });
-
       function releaseFloatingJoystick(e) {
         if (!joy.active || (e && e.pointerId !== joy.id)) return;
         joy.active = false; joy.id = null; joy.dx = 0; joy.dz = 0;
@@ -2390,7 +2488,7 @@
       document.getElementById('touch-smash').addEventListener('pointerdown', e => { e.preventDefault(); attemptPlayerShot('smash'); });
       btnTouchDash.addEventListener('pointerdown', e => { e.preventDefault(); triggerPlayerDash(); });
 
-      // Menu Tabs & Controls
+      // Menu Tabs & Buttons
       const tabAi = document.getElementById('tab-ai');
       const tabPvp = document.getElementById('tab-pvp');
       const panelAi = document.getElementById('panel-ai');
@@ -2409,10 +2507,7 @@
       btnPvpQuick.addEventListener('click', () => connectPvp('quick', ''));
       btnPvpRoom.addEventListener('click', () => {
         let code = elPvpRoom.value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
-        if (!code) {
-          code = 'BMT' + Math.floor(10 + Math.random() * 89);
-          elPvpRoom.value = code;
-        }
+        if (!code) { code = 'BMT' + Math.floor(10 + Math.random() * 89); elPvpRoom.value = code; }
         connectPvp('room', code);
       });
       btnPvpCancel.addEventListener('click', closePvpSocket);
@@ -2434,17 +2529,8 @@
         });
       });
 
-      document.getElementById('btn-start').addEventListener('click', () => {
-        closePvpSocket();
-        SFX.init();
-        startNewMatch('ai', 'player');
-      });
-
-      btnResume.addEventListener('click', () => {
-        state.paused = false;
-        elMenuOverlay.classList.add('hidden');
-      });
-
+      document.getElementById('btn-start').addEventListener('click', () => { closePvpSocket(); SFX.init(); startNewMatch('ai', 'player'); });
+      btnResume.addEventListener('click', () => { state.paused = false; elMenuOverlay.classList.add('hidden'); });
       document.getElementById('btn-rematch').addEventListener('click', () => {
         SFX.init();
         if (state.matchType === 'pvp') {
@@ -2454,7 +2540,6 @@
           startNewMatch('ai', 'player');
         }
       });
-
       document.getElementById('btn-back-menu').addEventListener('click', () => {
         if (state.matchType === 'pvp') closePvpSocket();
         elResultOverlay.classList.add('hidden');
@@ -2463,12 +2548,7 @@
         state.mode = 'menu';
       });
 
-      const btnCam = document.getElementById('btn-cam');
-      btnCam.addEventListener('click', () => {
-        state.camIndex = (state.camIndex + 1) % CAM_MODES.length;
-        btnCam.textContent = CAM_MODES[state.camIndex].label;
-      });
-
+      btnCam.addEventListener('click', cycleCameraMode);
       const btnMute = document.getElementById('btn-mute');
       btnMute.addEventListener('click', () => {
         SFX.muted = !SFX.muted;
@@ -2477,18 +2557,14 @@
 
       function togglePauseMenu() {
         if (state.mode === 'menu' || state.mode === 'match_over') return;
-        if (state.matchType === 'pvp') {
-          // Opening menu in PvP doesn't freeze peer, lets user leave cleanly
-          elMenuOverlay.classList.toggle('hidden');
-          return;
-        }
+        if (state.matchType === 'pvp') { elMenuOverlay.classList.toggle('hidden'); return; }
         state.paused = !state.paused;
         elMenuOverlay.classList.toggle('hidden', !state.paused);
       }
       document.getElementById('btn-pause').addEventListener('click', togglePauseMenu);
 
       // ============================================================
-      // 12. ANIMATION & PHYSICS SIMULATION LOOP
+      // 12. FULL-BODY DISTINCT ANIMATIONS PER ACTION + FP RACKET
       // ============================================================
       function updatePlayerModel(p, isPlayer, dt) {
         if (p.y > 0 || p.vy !== 0) {
@@ -2496,78 +2572,180 @@
           p.y += p.vy * dt;
           if (p.y < 0) { p.y = 0; p.vy = 0; }
         }
+        if (p.celebrateTimer > 0) p.celebrateTimer = Math.max(0, p.celebrateTimer - dt);
 
         p.root.position.set(p.x, p.y, p.z);
         p.root.rotation.y = isPlayer ? 0 : Math.PI;
+        p.contactShadow.position.y = -p.y + 0.012;
+        p.contactShadow.scale.setScalar(Math.max(0.55, 1 - p.y * 0.18));
 
         const spd = Math.hypot(p.vx, p.vz);
-        const targetLeanX = p.dashTimer > 0 ? 0.38 : Math.min(0.18, spd * 0.022);
-        const targetLeanZ = Math.max(-0.22, Math.min(0.22, -(isPlayer ? p.vx : -p.vx) * 0.028));
-        p.body.rotation.x += (targetLeanX - p.body.rotation.x) * Math.min(1, dt * 12);
-        p.body.rotation.z += (targetLeanZ - p.body.rotation.z) * Math.min(1, dt * 12);
+        const now = performance.now() * 0.005;
 
-        if (spd > 0.35 && p.y <= 0.05) {
+        // Default target transforms
+        let bodyRotX = p.dashTimer > 0 ? 0.42 : Math.min(0.18, spd * 0.022);
+        let bodyRotY = 0;
+        let bodyRotZ = Math.max(-0.22, Math.min(0.22, -(isPlayer ? p.vx : -p.vx) * 0.028));
+        let lArmX = -0.25, lArmZ = 0.34, lElbX = -0.45;
+        let rArmX = -0.52, rArmZ = -0.25, rElbX = -0.42, rRackZ = 0;
+
+        // Leg kinematics (Run / Jump Scissor-Kick / Lunge / Split-Step Idle)
+        if (p.dashTimer > 0) {
+          // Explosive lunging stride
+          p.leftLeg.hip.rotation.x = 0.65;
+          p.leftLeg.knee.rotation.x = 0.45;
+          p.rightLeg.hip.rotation.x = -0.82;
+          p.rightLeg.knee.rotation.x = 0.92;
+          p.body.position.y = 0.66;
+          lArmX = 0.55; lArmZ = 0.65;
+        } else if (p.y > 0.06) {
+          // Jump-smash airborne scissor kick
+          const airPhase = Math.min(1, p.swingTimer > 0 ? 1 - p.swingTimer / p.swingDur : 0.5);
+          p.leftLeg.hip.rotation.x = -0.45 + airPhase * 0.85;
+          p.rightLeg.hip.rotation.x = 0.45 - airPhase * 0.95;
+          p.leftLeg.knee.rotation.x = 0.85;
+          p.rightLeg.knee.rotation.x = 0.78;
+          p.body.position.y = 0.80;
+        } else if (spd > 0.35) {
           p.walkCycle += dt * spd * 2.9;
-          const stride = Math.sin(p.walkCycle) * 0.56;
+          const stride = Math.sin(p.walkCycle) * 0.58;
           p.leftLeg.hip.rotation.x = stride;
           p.rightLeg.hip.rotation.x = -stride;
-          p.leftLeg.knee.rotation.x = Math.max(0, -stride) * 0.85;
-          p.rightLeg.knee.rotation.x = Math.max(0, stride) * 0.85;
-          p.body.position.y = 0.78 + Math.abs(Math.sin(p.walkCycle)) * 0.045;
-        } else if (p.y > 0.05) {
-          p.leftLeg.hip.rotation.x = -0.35;
-          p.rightLeg.hip.rotation.x = 0.25;
-          p.leftLeg.knee.rotation.x = 0.75;
-          p.rightLeg.knee.rotation.x = 0.65;
+          p.leftLeg.knee.rotation.x = Math.max(0, -stride) * 0.9;
+          p.rightLeg.knee.rotation.x = Math.max(0, stride) * 0.9;
+          p.body.position.y = 0.80 + Math.abs(Math.sin(p.walkCycle)) * 0.045;
         } else {
+          // Subtle athletic breathing split-step
           p.leftLeg.hip.rotation.x *= 0.82;
           p.rightLeg.hip.rotation.x *= 0.82;
-          p.leftLeg.knee.rotation.x += (0.14 - p.leftLeg.knee.rotation.x) * Math.min(1, dt * 10);
-          p.rightLeg.knee.rotation.x += (0.14 - p.rightLeg.knee.rotation.x) * Math.min(1, dt * 10);
-          p.body.position.y = 0.76;
+          p.leftLeg.knee.rotation.x += (0.16 - p.leftLeg.knee.rotation.x) * Math.min(1, dt * 10);
+          p.rightLeg.knee.rotation.x += (0.16 - p.rightLeg.knee.rotation.x) * Math.min(1, dt * 10);
+          p.body.position.y = 0.78 + Math.sin(now) * 0.014;
         }
 
+        // Distinct Full-Body Action Animations for all 8 techniques!
         if (p.swingTimer > 0) {
           p.swingTimer = Math.max(0, p.swingTimer - dt);
-          const prog = 1 - p.swingTimer / 0.32;
+          const t = 1 - p.swingTimer / p.swingDur;
+
           if (p.swingType === 'smash') {
-            p.rightArm.rotation.x = -2.6 + prog * 3.4;
-            p.rightArm.rotation.z = -0.35;
-            p.rightElbow.rotation.x = -0.45 + prog * 0.65;
-          } else if (p.swingType === 'drive' || p.swingType === 'flick') {
-            p.rightArm.rotation.x = -1.2 + prog * 1.4;
-            p.rightArm.rotation.z = -1.0 + prog * 0.82;
-            p.rightElbow.rotation.x = -0.3;
+            // Arch back -> explosive overhead slam + torso whip
+            bodyRotX = t < 0.35 ? -0.28 : (-0.28 + (t - 0.35) * 1.05);
+            bodyRotY = -0.45 + t * 0.95;
+            lArmX = -1.6 + t * 2.2; lArmZ = 0.45; lElbX = -0.3;
+            rArmX = -2.85 + t * 3.75; rArmZ = -0.32; rElbX = -0.55 + t * 0.7;
+          } else if (p.swingType === 'clear') {
+            // Side-on stance, left hand sightings, full high whip
+            bodyRotY = -0.52 + t * 0.85;
+            lArmX = -1.4 + t * 1.1; lArmZ = 0.38;
+            rArmX = -2.35 + t * 3.1; rArmZ = -0.28; rElbX = -0.45 + t * 0.5;
+          } else if (p.swingType === 'drop') {
+            // Controlled high reach + soft deceleration wrist tap
+            bodyRotX = 0.16;
+            bodyRotY = -0.25 + t * 0.42;
+            rArmX = -1.85 + Math.sin(t * Math.PI * 0.8) * 1.25;
+            rArmZ = -0.22; rElbX = -0.35;
+          } else if (p.swingType === 'drive') {
+            // Low athletic flat side-arm whip across chest
+            bodyRotX = 0.24;
+            bodyRotY = -0.75 + t * 1.5;
+            lArmX = 0.3; lArmZ = 0.65;
+            rArmX = -1.15; rArmZ = -1.35 + t * 1.85; rElbX = -0.65 + t * 0.6;
           } else if (p.swingType === 'lift') {
-            p.rightArm.rotation.x = 0.6 - prog * 2.1;
-            p.rightArm.rotation.z = -0.22;
-            p.rightElbow.rotation.x = -0.25;
-          } else if (p.swingType === 'net' || p.swingType === 'drop') {
-            p.rightArm.rotation.x = -0.3 + Math.sin(prog * Math.PI) * 1.0;
-            p.rightArm.rotation.z = -0.18;
-            p.rightElbow.rotation.x = -0.38;
-          } else {
-            p.rightArm.rotation.x = -1.8 + prog * 2.6;
-            p.rightArm.rotation.z = -0.28;
-            p.rightElbow.rotation.x = -0.3 + prog * 0.4;
+            // Deep underhand scoop from knee height upward
+            bodyRotX = 0.38 - t * 0.25;
+            bodyRotY = -0.2 + t * 0.45;
+            p.rightLeg.hip.rotation.x = -0.65; p.rightLeg.knee.rotation.x = 0.72;
+            rArmX = 0.75 - t * 2.35; rArmZ = -0.18; rElbX = -0.22;
+          } else if (p.swingType === 'net') {
+            // Delicate forward net-lunge with high flat spinning racket slice
+            bodyRotX = 0.32;
+            p.rightLeg.hip.rotation.x = -0.58; p.rightLeg.knee.rotation.x = 0.65;
+            lArmX = 0.5; lArmZ = 0.55;
+            rArmX = -1.25 + Math.sin(t * Math.PI) * 0.35;
+            rArmZ = -0.12; rElbX = -0.2;
+            rRackZ = Math.sin(t * Math.PI) * 0.75;
+          } else if (p.swingType === 'flick') {
+            // Deceptive hold -> snappy late wrist flick!
+            const snap = t < 0.42 ? t * 0.25 : 0.105 + Math.pow((t - 0.42) / 0.58, 0.55) * 0.895;
+            bodyRotY = -0.4 + snap * 0.95;
+            rArmX = -1.35 + snap * 0.75;
+            rArmZ = -0.85 + snap * 1.25;
+            rElbX = -0.6 + snap * 0.55;
+            rRackZ = -0.4 + snap * 0.9;
           }
-        } else {
-          p.rightArm.rotation.x += (-0.52 - p.rightArm.rotation.x) * Math.min(1, dt * 10);
-          p.rightArm.rotation.z += (-0.25 - p.rightArm.rotation.z) * Math.min(1, dt * 10);
-          p.rightElbow.rotation.x += (-0.42 - p.rightElbow.rotation.x) * Math.min(1, dt * 10);
+        } else if (p.celebrateTimer > 0) {
+          // Point-won athletic fist pump!
+          const pump = Math.sin(p.celebrateTimer * 12) * 0.25;
+          lArmX = -2.1 + pump; lArmZ = 0.45; lElbX = -1.1;
+          rArmX = -1.9 - pump; rArmZ = -0.45; rElbX = -0.8;
+        }
+
+        const lerpF = Math.min(1, dt * 16);
+        p.body.rotation.x += (bodyRotX - p.body.rotation.x) * lerpF;
+        p.body.rotation.y += (bodyRotY - p.body.rotation.y) * lerpF;
+        p.body.rotation.z += (bodyRotZ - p.body.rotation.z) * lerpF;
+        p.leftArm.rotation.x += (lArmX - p.leftArm.rotation.x) * lerpF;
+        p.leftArm.rotation.z += (lArmZ - p.leftArm.rotation.z) * lerpF;
+        p.leftElbow.rotation.x += (lElbX - p.leftElbow.rotation.x) * lerpF;
+        p.rightArm.rotation.x += (rArmX - p.rightArm.rotation.x) * lerpF;
+        p.rightArm.rotation.z += (rArmZ - p.rightArm.rotation.z) * lerpF;
+        p.rightElbow.rotation.x += (rElbX - p.rightElbow.rotation.x) * lerpF;
+        p.racket.rotation.z += (rRackZ - p.racket.rotation.z) * lerpF;
+
+        // First-Person visibility & view-model sync
+        if (isPlayer) {
+          const isFP = CAM_MODES[state.camIndex].id === 'first' && state.mode !== 'menu';
+          p.root.visible = !isFP;
+          fpRacketGroup.visible = isFP;
+          if (isFP) {
+            let rx = 0.34, ry = -0.30, rz = -0.56;
+            let rotX = -0.35, rotY = -0.25, rotZ = 0.22;
+            if (p.swingTimer > 0) {
+              const t = 1 - p.swingTimer / p.swingDur;
+              if (p.swingType === 'smash') {
+                rx = 0.28 - t * 0.35; ry = 0.18 - t * 0.55; rz = -0.58 - Math.sin(t * Math.PI) * 0.18;
+                rotX = 0.65 - t * 2.1; rotZ = 0.3 - t * 0.7;
+              } else if (p.swingType === 'drive' || p.swingType === 'flick') {
+                rx = 0.45 - t * 0.72; ry = -0.22; rz = -0.55;
+                rotY = -0.9 + t * 1.7; rotZ = 0.9 - t * 0.4;
+              } else if (p.swingType === 'net' || p.swingType === 'drop') {
+                rx = 0.22; ry = -0.20 + Math.sin(t * Math.PI) * 0.12; rz = -0.68;
+                rotX = -0.85 + Math.sin(t * Math.PI) * 0.35; rotZ = 0.45;
+              } else if (p.swingType === 'lift') {
+                rx = 0.26; ry = -0.45 + t * 0.52; rz = -0.62;
+                rotX = -1.2 + t * 1.45;
+              } else {
+                rx = 0.30 - t * 0.28; ry = 0.05 - t * 0.38; rz = -0.60;
+                rotX = 0.35 - t * 1.65;
+              }
+            } else {
+              // Subtle idle sway + stride bob
+              const bob = spd > 0.3 ? Math.sin(p.walkCycle) * 0.025 : Math.sin(now) * 0.008;
+              ry += bob;
+            }
+            fpRacketGroup.position.set(rx, ry, rz);
+            fpRacketGroup.rotation.set(rotX, rotY, rotZ);
+          }
         }
       }
 
       function stepSimulation(dt) {
         if (state.paused && state.matchType === 'ai') return;
 
-        // Anti-spam heat decay & lockout update
-        if (player.spamHeat > 0) {
-          player.spamHeat = Math.max(0, player.spamHeat - 32 * dt);
+        // Subtle crowd cheer animation when a point is scored
+        if (state.crowdCheerTimer > 0) {
+          state.crowdCheerTimer = Math.max(0, state.crowdCheerTimer - dt);
+          const t = performance.now() * 0.018;
+          for (let i = 0; i < crowdMeshes.length; i++) {
+            const c = crowdMeshes[i];
+            c.position.y = c.userData.baseY + Math.abs(Math.sin(t + c.userData.phase)) * 0.16 * (state.crowdCheerTimer / 1.4);
+          }
         }
-        if (player.lockoutTimer > 0) {
-          player.lockoutTimer = Math.max(0, player.lockoutTimer - dt);
-        }
+
+        // Anti-spam heat decay & lockout
+        if (player.spamHeat > 0) player.spamHeat = Math.max(0, player.spamHeat - 32 * dt);
+        if (player.lockoutTimer > 0) player.lockoutTimer = Math.max(0, player.lockoutTimer - dt);
         const stability = Math.max(0, 100 - player.spamHeat);
         elRhythmFill.style.width = stability + '%';
         elRhythmFill.style.background = stability < 40 ? '#dc2626' : (stability < 70 ? '#d97706' : '#157347');
@@ -2581,13 +2759,12 @@
           btnTouchDash.classList.toggle('cooldown', locked);
         }
 
-        // Player Movement (scaled for larger court, slowed during spam lockout)
+        // Player Movement
         if (state.mode === 'rally' || state.mode === 'serve') {
           if (player.dashTimer > 0) {
             player.dashTimer = Math.max(0, player.dashTimer - dt);
-            const dashSpd = 14.5;
-            player.vx = player.dashDirX * dashSpd;
-            player.vz = player.dashDirZ * dashSpd;
+            player.vx = player.dashDirX * 14.5;
+            player.vz = player.dashDirZ * 14.5;
           } else {
             let mx = 0, mz = 0;
             if (keys['KeyA'] || keys['ArrowLeft']) mx -= 1;
@@ -2595,10 +2772,8 @@
             if (keys['KeyW'] || keys['ArrowUp']) mz -= 1;
             if (keys['KeyS'] || keys['ArrowDown']) mz += 1;
             if (joy.active) { mx = joy.dx; mz = joy.dz; }
-
             const mag = Math.hypot(mx, mz);
             if (mag > 1) { mx /= mag; mz /= mag; }
-
             const baseSpeed = state.mode === 'serve' ? 2.8 : 7.4;
             const moveSpeed = player.lockoutTimer > 0 ? baseSpeed * 0.55 : baseSpeed;
             player.vx = mx * moveSpeed;
@@ -2611,7 +2786,6 @@
           const minZ = state.mode === 'serve' ? 2.4 : 0.65;
           player.z = Math.max(minZ, Math.min(HALF_L + 0.75, player.z));
 
-          // PvP position broadcast (~20Hz)
           if (state.matchType === 'pvp') {
             const now = performance.now();
             if (now - pvp.lastSyncTime > 48) {
@@ -2623,7 +2797,7 @@
           player.vx = 0; player.vz = 0;
         }
 
-        // PvP remote opponent smooth interpolation
+        // PvP remote interpolation
         if (state.matchType === 'pvp' && (state.mode === 'rally' || state.mode === 'serve')) {
           const prevX = ai.x, prevZ = ai.z;
           const alpha = Math.min(1, dt * 14);
@@ -2657,11 +2831,8 @@
           s.vy -= (GRAVITY + s.vy * dragAcc) * dt;
           s.vz -= s.vz * dragAcc * dt;
 
-          s.x += s.vx * dt;
-          s.y += s.vy * dt;
-          s.z += s.vz * dt;
+          s.x += s.vx * dt; s.y += s.vy * dt; s.z += s.vz * dt;
 
-          // Net collision check
           if ((prevZ > 0 && s.z <= 0) || (prevZ < 0 && s.z >= 0)) {
             if (s.y < NET_H - 0.06) {
               SFX.playNet();
@@ -2676,55 +2847,72 @@
             }
           }
 
-          // Floor bounce check
           if (s.y <= 0.08 && state.mode === 'rally') {
             s.y = 0.08;
             const inBounds = (Math.abs(s.x) <= HALF_W + 0.05) && (Math.abs(s.z) <= HALF_L + 0.05);
             if (state.matchType === 'ai') {
-              if (s.z > 0) {
-                awardPoint(inBounds ? 'ai' : 'player', inBounds ? '界內得分 · AI POINT' : '對手出界 · OUT', false);
-              } else {
-                awardPoint(inBounds ? 'player' : 'ai', inBounds ? '界內得分 · YOUR POINT' : '出界失分 · OUT', false);
-              }
-            } else {
-              // In PvP, each player is authoritative for balls landing on their own half (z > 0)
-              if (s.z > 0) {
-                awardPoint(inBounds ? 'ai' : 'player', inBounds ? '對手得分 · IN' : '對手出界 · OUT', false);
-              }
+              if (s.z > 0) awardPoint(inBounds ? 'ai' : 'player', inBounds ? '界內得分 · AI POINT' : '對手出界 · OUT', false);
+              else awardPoint(inBounds ? 'player' : 'ai', inBounds ? '界內得分 · YOUR POINT' : '出界失分 · OUT', false);
+            } else if (s.z > 0) {
+              awardPoint(inBounds ? 'ai' : 'player', inBounds ? '對手得分 · IN' : '對手出界 · OUT', false);
             }
           }
 
-          // AI Movement & Hitting (only in AI mode)
+          // Reinforced Tactical AI Movement + Lunge Rescue
           if (state.matchType === 'ai') {
             const cfg = DIFF_CONFIG[state.difficulty];
+            if (ai.dashCooldown > 0) ai.dashCooldown = Math.max(0, ai.dashCooldown - dt);
+
             if (state.lastHitter === 'player' && s.vz < 0) {
               state.aiReactionTimer -= dt;
               if (state.aiReactionTimer <= 0) {
                 const pred = predictLanding();
                 state.aiTargetX = Math.max(-HALF_W, Math.min(HALF_W, pred.x));
-                state.aiTargetZ = Math.max(-HALF_L + 0.35, Math.min(-0.9, pred.z));
+                state.aiTargetZ = Math.max(-HALF_L + 0.3, Math.min(-0.75, pred.z));
+
+                // Trigger AI lunge dash if shuttle is far and falling soon!
+                const distToPred = Math.hypot(state.aiTargetX - ai.x, state.aiTargetZ - ai.z);
+                if (distToPred > 2.8 && pred.t < 0.72 && ai.dashCooldown <= 0 && Math.random() < cfg.dashChance) {
+                  ai.dashDirX = (state.aiTargetX - ai.x) / distToPred;
+                  ai.dashDirZ = (state.aiTargetZ - ai.z) / distToPred;
+                  ai.dashTimer = 0.22;
+                  ai.dashCooldown = 1.6;
+                }
               }
             } else {
-              state.aiTargetX = 0;
-              state.aiTargetZ = -4.6;
+              // Smart bisector base recovery (shades slightly toward player's X)
+              state.aiTargetX = player.x * 0.22 * cfg.tactical;
+              state.aiTargetZ = -4.3;
             }
 
-            const adx = state.aiTargetX - ai.x;
-            const adz = state.aiTargetZ - ai.z;
-            const adist = Math.hypot(adx, adz);
-            if (adist > 0.08) {
-              const step = Math.min(adist, cfg.speed * dt);
-              ai.vx = (adx / adist) * (step / dt);
-              ai.vz = (adz / adist) * (step / dt);
-              ai.x += (adx / adist) * step;
-              ai.z += (adz / adist) * step;
+            if (ai.dashTimer > 0) {
+              ai.dashTimer = Math.max(0, ai.dashTimer - dt);
+              ai.vx = ai.dashDirX * (cfg.speed * 1.75);
+              ai.vz = ai.dashDirZ * (cfg.speed * 1.75);
+              ai.x += ai.vx * dt;
+              ai.z += ai.vz * dt;
             } else {
-              ai.vx = 0; ai.vz = 0;
+              const adx = state.aiTargetX - ai.x;
+              const adz = state.aiTargetZ - ai.z;
+              const adist = Math.hypot(adx, adz);
+              if (adist > 0.08) {
+                const step = Math.min(adist, cfg.speed * dt);
+                ai.vx = (adx / adist) * (step / dt);
+                ai.vz = (adz / adist) * (step / dt);
+                ai.x += (adx / adist) * step;
+                ai.z += (adz / adist) * step;
+              } else {
+                ai.vx = 0; ai.vz = 0;
+              }
             }
 
-            if (state.lastHitter === 'player' && s.z < -0.25 && s.y < 3.15) {
+            ai.x = Math.max(-COURT_W / 2 - 0.5, Math.min(COURT_W / 2 + 0.5, ai.x));
+            ai.z = Math.max(-HALF_L - 0.7, Math.min(-0.65, ai.z));
+
+            if (state.lastHitter === 'player' && s.z < -0.20 && s.y < 3.25) {
               const dToShuttle = Math.hypot(s.x - ai.x, s.z - ai.z);
-              if (dToShuttle < 1.52 && (s.vy < 1.6 || s.y < 2.3)) {
+              const aiReach = ai.dashTimer > 0 ? 1.95 : 1.62;
+              if (dToShuttle < aiReach && (s.vy < 1.8 || s.y < 2.4)) {
                 executeAiShot();
               }
             }
@@ -2733,13 +2921,11 @@
           ai.vx = 0; ai.vz = 0;
         }
 
-        // Update 3D Shuttlecock & Tumbling Net Spin
+        // Update Shuttlecock & Trail
         shuttleMesh.position.set(s.x, s.y, s.z);
         if (s.active && Math.hypot(s.vx, s.vy, s.vz) > 0.2) {
           shuttleMesh.lookAt(s.x + s.vx, s.y + s.vy, s.z + s.vz);
-          if (s.spin > 0) {
-            shuttleMesh.rotateX(performance.now() * 0.02);
-          }
+          if (s.spin > 0) shuttleMesh.rotateX(performance.now() * 0.02);
         } else {
           shuttleMesh.rotation.set(0.4, 0, 0);
         }
@@ -2759,9 +2945,7 @@
           }
         } else if (trailHistory.length > 0) {
           trailHistory.pop();
-          for (let i = 0; i < TRAIL_LEN; i++) {
-            trailPoints[i].visible = i < trailHistory.length;
-          }
+          for (let i = 0; i < TRAIL_LEN; i++) trailPoints[i].visible = i < trailHistory.length;
         }
 
         updatePlayerModel(player, true, dt);
@@ -2774,10 +2958,30 @@
 
       function updateCamera(dt) {
         const mode = CAM_MODES[state.camIndex];
+        const isFP = mode.id === 'first' && state.mode !== 'menu';
+
+        // Adjust FOV slightly wider in First-Person for peripheral court awareness
+        const targetFov = isFP ? 64 : 45;
+        if (Math.abs(camera.fov - targetFov) > 0.1) {
+          camera.fov += (targetFov - camera.fov) * Math.min(1, dt * 8);
+          camera.updateProjectionMatrix();
+        }
+
         if (state.mode === 'menu') {
           const t = performance.now() * 0.00024;
           camTargetPos.set(Math.sin(t) * 4.6, 6.4, 13.4);
           camTargetLook.set(0, 1.1, -0.8);
+        } else if (isFP) {
+          // Authentic First-Person eye level + subtle stride head-bob + smooth shuttle gaze tracking
+          const spd = Math.hypot(player.vx, player.vz);
+          const bob = (spd > 0.35 && player.y <= 0.05) ? Math.abs(Math.sin(player.walkCycle)) * 0.05 : 0;
+          camTargetPos.set(player.x, player.y + 1.68 + bob, player.z - 0.12);
+
+          const s = state.shuttle;
+          const lookX = s.active ? (s.x * 0.45 + ai.x * 0.25) : (ai.x * 0.5);
+          const lookY = s.active ? Math.max(1.05, Math.min(3.8, s.y * 0.72 + 0.55)) : 1.45;
+          const lookZ = s.active ? Math.min(player.z - 2.6, Math.max(-6.5, s.z - 2.2)) : -4.5;
+          camTargetLook.set(lookX, lookY, lookZ);
         } else if (mode.id === 'dynamic') {
           camTargetPos.set(player.x * 0.44, mode.pos[1], mode.pos[2] + (player.z - 4.4) * 0.28);
           camTargetLook.set(state.shuttle.x * 0.28, 1.15, -2.1);
@@ -2786,9 +2990,9 @@
           camTargetLook.set(mode.look[0] + state.shuttle.x * 0.1, mode.look[1], mode.look[2]);
         }
 
-        const lerpAlpha = Math.min(1, dt * 5.2);
+        const lerpAlpha = Math.min(1, dt * (isFP ? 16 : 5.2));
         camera.position.lerp(camTargetPos, lerpAlpha);
-        currentLook.lerp(camTargetLook, lerpAlpha);
+        currentLook.lerp(camTargetLook, Math.min(1, dt * (isFP ? 10 : 5.2)));
         camera.lookAt(currentLook);
       }
 
