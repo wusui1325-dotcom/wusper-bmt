@@ -3,871 +3,214 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>WUSPER BMT — 3D 羽毛球錦標賽</title>
-  <meta name="description" content="現代高對比錦標賽場館 3D 羽毛球網頁遊戲 — 解剖級雙手第一人稱動作、碳纖維球拍、16羽鵝毛球、125Hz 精準判定與即時線上 PvP" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <style>
-    :root {
-      --bg: #0d1520;
-      --surface: rgba(15, 23, 38, 0.80);
-      --surface-solid: #111b2c;
-      --surface-light: #18253b;
-      --ink: #f8fafc;
-      --ink-muted: #94a3b8;
-      --border: rgba(255, 255, 255, 0.13);
-      --court: #10b981;
-      --court-dark: #059669;
-      --navy: #09111d;
-      --gold: #f59e0b;
-      --teal: #14b8a6;
-      --blue: #3b82f6;
-      --indigo: #6366f1;
-      --red: #ef4444;
-      --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.32);
-      --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.52);
-      --font: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font);
-    }
-
-    #game-container {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      touch-action: none;
-    }
-
-    #game-container canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-
-    /* Subtle First-Person Sweet-Spot Timing Cue (Non-Intrusive Center Ring) */
-    .fp-reticle {
-      display: none;
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      width: 22px;
-      height: 22px;
-      margin-left: -11px;
-      margin-top: -11px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(255, 255, 255, 0.22);
-      pointer-events: none;
-      z-index: 15;
-      transition: transform 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease;
-    }
-    .fp-reticle::after {
-      content: "";
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 3px;
-      height: 3px;
-      margin-left: -1.5px;
-      margin-top: -1.5px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.36);
-    }
-    .fp-reticle.ready {
-      border-color: rgba(251, 191, 36, 0.78);
-      transform: scale(1.18);
-      box-shadow: 0 0 12px rgba(251, 191, 36, 0.32);
-    }
-    .fp-reticle.sweet {
-      border-color: rgba(16, 185, 129, 0.96);
-      transform: scale(0.92);
-      box-shadow: 0 0 18px rgba(16, 185, 129, 0.55);
-    }
-
-    /* Broadcast Dark-Glass Top Bar */
-    .hud-top {
-      position: fixed;
-      top: max(12px, env(safe-area-inset-top, 12px));
-      left: max(12px, env(safe-area-inset-left, 12px));
-      right: max(12px, env(safe-area-inset-right, 12px));
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      pointer-events: none;
-      z-index: 20;
-    }
-
-    .scoreboard {
-      pointer-events: auto;
-      background: var(--surface);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: var(--shadow-sm);
-      overflow: hidden;
-      min-width: 236px;
-      max-width: 306px;
-    }
-
-    .sb-header {
-      background: var(--navy);
-      color: #cbd5e1;
-      padding: 5px 12px;
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .sb-badge {
-      background: var(--court-dark);
-      color: #fff;
-      padding: 1px 6px;
-      border-radius: 4px;
-      font-size: 10px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-    .sb-badge.pvp { background: var(--blue); }
-
-    .sb-row {
-      display: grid;
-      grid-template-columns: 10px 1fr auto auto;
-      align-items: center;
-      gap: 10px;
-      padding: 6px 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .sb-row:first-of-type { border-top: none; }
-
-    .sb-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: transparent;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-    .sb-dot.serving { background: var(--gold); transform: scale(1.18); box-shadow: 0 0 8px rgba(245, 158, 11, 0.6); }
-
-    .sb-name {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .sb-tag {
-      display: inline-block;
-      width: 4px;
-      height: 14px;
-      border-radius: 2px;
-      flex-shrink: 0;
-    }
-    .sb-tag.player { background: var(--court); }
-    .sb-tag.ai { background: var(--blue); }
-
-    .sb-sets {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      background: rgba(255, 255, 255, 0.08);
-      padding: 2px 7px;
-      border-radius: 5px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .sb-pts {
-      min-width: 28px;
-      text-align: center;
-      font-size: 17px;
-      font-weight: 900;
-      color: #ffffff;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Right Broadcast Toolbar */
-    .hud-actions {
-      pointer-events: auto;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    .telemetry-pill {
-      background: var(--surface);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px 12px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink-muted);
-    }
-
-    .telemetry-pill span strong {
-      color: var(--ink);
-      font-variant-numeric: tabular-nums;
-      margin-left: 4px;
-    }
-
-    .rhythm-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .rhythm-bar {
-      width: 54px;
-      height: 7px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      overflow: hidden;
-    }
-    .rhythm-fill {
-      height: 100%;
-      width: 100%;
-      background: var(--court);
-      transition: width 0.08s linear, background 0.15s ease;
-    }
-
-    .icon-btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      color: var(--ink);
-      border-radius: 10px;
-      padding: 7px 11px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .icon-btn:hover { background: rgba(30, 41, 59, 0.92); border-color: rgba(255, 255, 255, 0.28); }
-    .icon-btn:active { transform: scale(0.96); }
-
-    /* Broadcast Event Toast */
-    .callout-wrap {
-      position: fixed;
-      top: 90px;
-      left: 50%;
-      transform: translateX(-50%);
-      pointer-events: none;
-      z-index: 25;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .shot-toast {
-      background: rgba(9, 17, 29, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-      padding: 7px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      box-shadow: var(--shadow-sm);
-      opacity: 0;
-      transform: translateY(-8px) scale(0.96);
-      transition: opacity 0.16s ease, transform 0.16s ease;
-      white-space: nowrap;
-    }
-    .shot-toast.show { opacity: 1; transform: translateY(0) scale(1); }
-    .shot-toast.smash { background: linear-gradient(135deg, #d97706, #ea580c); border-color: rgba(255,255,255,0.3); }
-    .shot-toast.drive { background: linear-gradient(135deg, #2563eb, #1d4ed8); border-color: rgba(255,255,255,0.28); }
-    .shot-toast.point-player { background: linear-gradient(135deg, #059669, #10b981); border-color: rgba(255,255,255,0.28); }
-    .shot-toast.point-ai { background: #1e3a8a; }
-    .shot-toast.fault { background: #dc2626; }
-
-    /* Mobile Touch Layer */
-    .touch-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 24;
-      display: none;
-    }
-
-    .left-touch-zone {
-      position: fixed;
-      top: 86px;
-      left: 0;
-      width: 50vw;
-      bottom: 0;
-      pointer-events: auto;
-      touch-action: none;
-    }
-
-    .floating-joystick {
-      position: fixed;
-      width: 124px;
-      height: 124px;
-      margin-left: -62px;
-      margin-top: -62px;
-      border-radius: 50%;
-      background: rgba(15, 23, 42, 0.45);
-      border: 2px solid rgba(255, 255, 255, 0.35);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-      pointer-events: none;
-      opacity: 0;
-      transform: scale(0.85);
-      transition: opacity 0.12s ease, transform 0.12s ease;
-      z-index: 26;
-    }
-    .floating-joystick.active { opacity: 1; transform: scale(1); }
-
-    .joystick-knob {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: linear-gradient(145deg, #10b981, #059669);
-      border: 2px solid rgba(255, 255, 255, 0.88);
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.36);
-    }
-
-    .thumb-arc {
-      position: fixed;
-      right: max(12px, env(safe-area-inset-right, 12px));
-      bottom: max(14px, env(safe-area-inset-bottom, 14px));
-      width: 244px;
-      height: 244px;
-      pointer-events: none;
-      z-index: 26;
-    }
-
-    .arc-btn {
-      position: absolute;
-      pointer-events: auto;
-      appearance: none;
-      border: 2px solid rgba(255, 255, 255, 0.78);
-      border-radius: 50%;
-      color: #ffffff;
-      font-family: inherit;
-      font-weight: 800;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      line-height: 1.08;
-      cursor: pointer;
-      touch-action: manipulation;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-      transition: transform 0.08s ease, filter 0.12s ease, opacity 0.15s ease;
-    }
-    .arc-btn .sub {
-      font-size: 8.5px;
-      font-weight: 700;
-      opacity: 0.86;
-      letter-spacing: 0.03em;
-      margin-top: 2px;
-      text-transform: uppercase;
-    }
-    .arc-btn:active { transform: scale(0.91); filter: brightness(1.08); }
-    .arc-btn.cooldown { opacity: 0.45; filter: grayscale(0.5); }
-    .arc-btn.locked { opacity: 0.38; filter: grayscale(0.75); }
-
-    .arc-smash { right: 4px; bottom: 4px; width: 78px; height: 78px; font-size: 14px; background: linear-gradient(145deg, #ea580c, #d97706); }
-    .arc-clear { right: 92px; bottom: 6px; width: 60px; height: 60px; font-size: 12.5px; background: linear-gradient(145deg, #10b981, #059669); }
-    .arc-drop  { right: 76px; bottom: 76px; width: 58px; height: 58px; font-size: 12.5px; background: linear-gradient(145deg, #14b8a6, #0f766e); }
-    .arc-drive { right: 6px; bottom: 92px; width: 58px; height: 58px; font-size: 12.5px; background: linear-gradient(145deg, #3b82f6, #1d4ed8); }
-    .arc-net   { right: 160px; bottom: 12px; width: 52px; height: 52px; font-size: 11px; background: linear-gradient(145deg, #0ea5e9, #0369a1); }
-    .arc-lift  { right: 144px; bottom: 76px; width: 52px; height: 52px; font-size: 11px; background: linear-gradient(145deg, #64748b, #334155); }
-    .arc-flick { right: 92px; bottom: 142px; width: 52px; height: 52px; font-size: 11px; background: linear-gradient(145deg, #6366f1, #4338ca); }
-    .arc-dash  { right: 18px; bottom: 158px; width: 54px; height: 54px; font-size: 11.5px; background: linear-gradient(145deg, #334155, #0f172a); }
-
-    /* Modals / Overlays */
-    .overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(7, 13, 22, 0.62);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 40;
-      transition: opacity 0.25s ease;
-    }
-    .overlay.hidden { opacity: 0; pointer-events: none; }
-
-    .modal-card {
-      background: var(--surface-solid);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 20px;
-      box-shadow: var(--shadow-lg);
-      width: 100%;
-      max-width: 504px;
-      max-height: 92vh;
-      overflow-y: auto;
-    }
-
-    .modal-hero {
-      background: linear-gradient(135deg, #0b1c30 0%, #0f4c36 100%);
-      color: #ffffff;
-      padding: 20px 24px 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
-    }
-
-    .modal-kicker {
-      display: inline-block;
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      background: rgba(16, 185, 129, 0.22);
-      color: #6ee7b7;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    .modal-hero h1 {
-      margin: 0;
-      font-size: 24px;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-    }
-
-    .modal-hero p {
-      margin: 6px 0 0;
-      font-size: 12.5px;
-      color: rgba(255, 255, 255, 0.80);
-      line-height: 1.5;
-    }
-
-    .modal-body { padding: 18px 22px 22px; }
-
-    .mode-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.06);
-      padding: 4px;
-      border-radius: 12px;
-      margin-bottom: 14px;
-    }
-    .mode-tab {
-      appearance: none;
-      border: none;
-      background: transparent;
-      color: var(--ink-muted);
-      border-radius: 9px;
-      padding: 9px 10px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .mode-tab.active {
-      background: var(--surface-light);
-      color: #ffffff;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-    }
-
-    .field-label {
-      display: block;
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--ink-muted);
-      letter-spacing: 0.06em;
-      margin-bottom: 7px;
-      text-transform: uppercase;
-    }
-
-    .segmented {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 13px;
-    }
-    .segmented.two { grid-template-columns: repeat(2, 1fr); }
-
-    .seg-btn {
-      appearance: none;
-      border: 1.5px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.04);
-      color: #e2e8f0;
-      border-radius: 10px;
-      padding: 8.5px 8px;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .seg-btn:hover { border-color: rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.08); }
-    .seg-btn.active {
-      border-color: var(--court);
-      background: rgba(16, 185, 129, 0.18);
-      color: #6ee7b7;
-      box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.45);
-    }
-
-    .text-input {
-      width: 100%;
-      border: 1.5px solid rgba(255, 255, 255, 0.16);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.05);
-      outline: none;
-      user-select: text;
-      -webkit-user-select: text;
-    }
-    .text-input:focus { border-color: var(--blue); background: rgba(255, 255, 255, 0.09); }
-
-    .room-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .pvp-status-box {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      border-radius: 12px;
-      padding: 11px 14px;
-      margin-bottom: 13px;
-      font-size: 12.5px;
-      color: var(--ink-muted);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .pvp-status-box strong { color: #ffffff; }
-
-    .start-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .primary-btn {
-      appearance: none;
-      width: 100%;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #059669, #10b981);
-      color: #ffffff;
-      padding: 12.5px 16px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      cursor: pointer;
-      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.30);
-      transition: transform 0.12s ease, filter 0.15s ease;
-    }
-    .primary-btn:hover { filter: brightness(1.08); }
-    .primary-btn:active { transform: scale(0.98); }
-    .primary-btn.fp-btn {
-      background: linear-gradient(135deg, #d97706, #f59e0b);
-      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.28);
-    }
-    .primary-btn.pvp {
-      background: linear-gradient(135deg, #2563eb, #3b82f6);
-      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.30);
-    }
-
-    .secondary-btn {
-      appearance: none;
-      width: 100%;
-      border: 1.5px solid rgba(255, 255, 255, 0.16);
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      color: #e2e8f0;
-      padding: 11px 16px;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 9px;
-      transition: background 0.15s ease;
-    }
-    .secondary-btn:hover { background: rgba(255, 255, 255, 0.10); }
-
-    .keys-compact {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 14px;
-      font-size: 11.5px;
-      color: var(--ink-muted);
-      line-height: 1.65;
-    }
-    .keys-compact strong { color: #e2e8f0; }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin: 14px 0 18px;
-    }
-    .stat-box {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      border-radius: 12px;
-      padding: 11px 10px;
-      text-align: center;
-    }
-    .stat-val {
-      font-size: 20px;
-      font-weight: 900;
-      color: #ffffff;
-      font-variant-numeric: tabular-nums;
-    }
-    .stat-lbl {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      margin-top: 3px;
-    }
-
-    @media (max-width: 900px), (hover: none) and (pointer: coarse) {
-      .touch-layer { display: block; }
-      .scoreboard { min-width: 196px; }
-      .telemetry-pill .hide-sm { display: none; }
-    }
-
-    @media (max-height: 460px) and (orientation: landscape) {
-      .thumb-arc {
-        transform: scale(0.84);
-        transform-origin: bottom right;
+  <title>WUSPER BMT 2.0 — 第一人稱 3D 羽毛球</title>
+  <meta name="description" content="專為手機端打造的真實第一人稱 3D 羽毛球遊戲：BWF 標準球場、二次阻力空氣動力學、一指滑動揮拍、鷹眼挑戰、慢動作絕殺重播與線上 PvP。" />
+  <meta name="theme-color" content="#080d14" />
+  <link rel="stylesheet" href="./styles/main.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
       }
     }
-  </style>
+  </script>
 </head>
 <body>
   <div id="game-container"></div>
+  <canvas id="swipe-canvas" aria-hidden="true"></canvas>
   <div class="fp-reticle" id="fp-reticle" aria-hidden="true"></div>
 
-  <!-- Top Broadcast HUD -->
-  <div class="hud-top">
-    <div class="scoreboard" aria-label="計分板">
-      <div class="sb-header">
-        <span id="sb-court-title">WUSPER OPEN · GRAND COURT</span>
-        <span class="sb-badge" id="sb-format">11 分賽</span>
+  <!-- Minimal Broadcast HUD -->
+  <header class="hud-top hidden" id="hud-top">
+    <div class="scoreboard" aria-label="比賽計分板">
+      <div class="sb-head">
+        <span id="sb-title">挑戰鷹眼 · 剩 2</span>
+        <span class="sb-tag" id="sb-tag">11分</span>
       </div>
       <div class="sb-row">
         <span class="sb-dot serving" id="dot-player"></span>
-        <span class="sb-name"><span class="sb-tag player"></span><span id="name-player">玩家 (YOU)</span></span>
+        <span class="sb-name" id="name-player">YOU</span>
         <span class="sb-sets" id="sets-player">0</span>
         <span class="sb-pts" id="pts-player">0</span>
       </div>
       <div class="sb-row">
         <span class="sb-dot" id="dot-ai"></span>
-        <span class="sb-name"><span class="sb-tag ai"></span><span id="name-ai">對手 (AI)</span></span>
+        <span class="sb-name" id="name-ai">林啟揚</span>
         <span class="sb-sets" id="sets-ai">0</span>
         <span class="sb-pts" id="pts-ai">0</span>
       </div>
     </div>
 
-    <div class="hud-actions">
-      <div class="telemetry-pill">
-        <span class="hide-sm">回合<strong id="hud-rally">0</strong></span>
-        <span class="hide-sm">球速<strong id="hud-speed">0 km/h</strong></span>
-        <span class="rhythm-wrap" title="揮拍節奏穩定度">
-          節奏
-          <span class="rhythm-bar"><span class="rhythm-fill" id="rhythm-fill"></span></span>
-        </span>
+    <div class="hud-right">
+      <div class="hud-btns">
+        <button type="button" class="hud-btn" id="btn-cam" title="切換視角">第一人稱</button>
+        <button type="button" class="hud-btn" id="btn-mute" title="音效">音效開</button>
+        <button type="button" class="hud-btn" id="btn-pause" title="選單">選單</button>
       </div>
-      <button type="button" class="icon-btn" id="btn-cam" title="切換視角（快捷鍵 V）">視角：標準</button>
-      <button type="button" class="icon-btn" id="btn-quality" title="切換渲染畫質檔位">畫質：高</button>
-      <button type="button" class="icon-btn" id="btn-mute" title="開啟或靜音音效">音效：開</button>
-      <button type="button" class="icon-btn" id="btn-pause" title="暫停或設定">選單</button>
+      <div class="radar-pill">
+        <span>回合<strong id="hud-rally">0</strong></span>
+        <span>球速<strong id="hud-speed">0 km/h</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Callouts & Hawk-Eye / Replay Prompt Buttons -->
+  <div class="center-callout">
+    <div class="toast" id="toast">SMASH</div>
+    <div class="prompt-bar" id="prompt-bar"></div>
+  </div>
+
+  <!-- Serve Hint -->
+  <div class="serve-hint" id="serve-hint">點擊或上滑右半區發球</div>
+
+  <!-- Hawk-Eye / Slow-Mo Replay Bottom Banner -->
+  <div class="broadcast-banner" id="broadcast-banner">
+    <div class="bb-kicker" id="bb-kicker">HAWK-EYE LIVE</div>
+    <div class="bb-verdict in" id="bb-verdict">界內 IN</div>
+    <div class="bb-sub" id="bb-sub">壓線 14 mm</div>
+  </div>
+
+  <!-- Mobile-First Touch Zones -->
+  <div class="play-controls" id="play-controls">
+    <div class="left-zone" id="left-zone"></div>
+    <div class="right-zone" id="right-zone"></div>
+    <div class="floating-joy" id="floating-joy">
+      <div class="joy-knob" id="joy-knob"></div>
+    </div>
+    <div class="gesture-hint" id="gesture-hint">左移步 · 右滑揮拍控落點</div>
+    <div class="quick-strip">
+      <button type="button" class="quick-btn soft" id="btn-quick-drop">輕球<span>DROP</span></button>
+      <button type="button" class="quick-btn primary" id="btn-quick-smash">殺球<span>SMASH</span></button>
     </div>
   </div>
 
-  <!-- Broadcast Event Toast -->
-  <div class="callout-wrap">
-    <div class="shot-toast" id="shot-toast">SMASH · 298 km/h</div>
-  </div>
-
-  <!-- Mobile Touch Layer -->
-  <div class="touch-layer" id="touch-layer">
-    <div class="left-touch-zone" id="left-touch-zone"></div>
-    <div class="floating-joystick" id="floating-joystick">
-      <div class="joystick-knob" id="joystick-knob"></div>
+  <!-- Floating Brand Header on Menu -->
+  <div class="brand-header" id="brand-header">
+    <div>
+      <h1 class="brand-title">WUSPER BMT</h1>
+      <p class="brand-sub">First-Person Badminton · Pro Edition</p>
     </div>
-
-    <div class="thumb-arc" id="thumb-arc">
-      <button type="button" class="arc-btn arc-dash" id="touch-dash">跨步<span class="sub">DASH</span></button>
-      <button type="button" class="arc-btn arc-flick" id="touch-flick">假推<span class="sub">FLICK</span></button>
-      <button type="button" class="arc-btn arc-lift" id="touch-lift">挑球<span class="sub">LIFT</span></button>
-      <button type="button" class="arc-btn arc-net" id="touch-net">搓網<span class="sub">NET</span></button>
-      <button type="button" class="arc-btn arc-drive" id="touch-drive">平抽<span class="sub">DRIVE</span></button>
-      <button type="button" class="arc-btn arc-drop" id="touch-drop">吊球<span class="sub">DROP</span></button>
-      <button type="button" class="arc-btn arc-clear" id="touch-clear">高遠<span class="sub">CLEAR</span></button>
-      <button type="button" class="arc-btn arc-smash" id="touch-smash">殺球<span class="sub">SMASH</span></button>
+    <div class="career-chip" id="career-chip">
+      最佳紀錄
+      <strong id="chip-peak">0 km/h</strong>
     </div>
   </div>
 
-  <!-- Start / Menu Overlay -->
-  <div class="overlay" id="menu-overlay">
-    <div class="modal-card">
-      <div class="modal-hero">
-        <span class="modal-kicker">WUSPER BADMINTON CHAMPIONSHIP · PRO EDITION</span>
-        <h1>3D 羽毛球錦標賽</h1>
-        <p>高對比 BWF 錦標賽場館、3K 碳纖維等距球拍與 16 羽鵝毛球、解剖級雙手第一人稱正反拍動作與 125Hz 甜區預輸入判定。</p>
+  <!-- Bottom-Anchored Mobile-First Menu Sheet -->
+  <main class="overlay" id="menu-overlay">
+    <div class="sheet">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="match">比賽</button>
+        <button type="button" class="tab-btn" data-tab="drills">特訓</button>
+        <button type="button" class="tab-btn" data-tab="gear">裝備場館</button>
+        <button type="button" class="tab-btn" data-tab="pvp">線上PvP</button>
       </div>
-      <div class="modal-body">
-        <div class="mode-tabs">
-          <button type="button" class="mode-tab active" id="tab-ai">單人 AI 對戰</button>
-          <button type="button" class="mode-tab" id="tab-pvp">線上 PvP 匹配</button>
+
+      <!-- TAB 1: MATCH / CAREER RIVALS -->
+      <section class="tab-panel" id="tab-match">
+        <div class="sec-label"><span>選擇對手（生涯挑戰）</span><span id="rival-weakness">弱點：高球壓反手底線</span></div>
+        <div class="card-grid" id="rival-grid"></div>
+
+        <div class="sec-label"><span>賽制長度</span><span>3 戰 2 勝</span></div>
+        <div class="seg-row" id="points-group">
+          <button type="button" class="seg-btn" data-pts="7">7 分快打</button>
+          <button type="button" class="seg-btn active" data-pts="11">11 分賽</button>
+          <button type="button" class="seg-btn" data-pts="21">21 分標準</button>
         </div>
 
-        <span class="field-label">賽制設定</span>
-        <div class="segmented two" id="format-group">
-          <button type="button" class="seg-btn active" data-points="11">11 分速戰（3戰2勝）</button>
-          <button type="button" class="seg-btn" data-points="21">21 分標準（3戰2勝）</button>
+        <div class="toggle-line">
+          <span>步法模式</span>
+          <div class="seg-row two" style="width:168px;" id="footwork-group">
+            <button type="button" class="seg-btn active" data-fw="assist">輔助步法</button>
+            <button type="button" class="seg-btn" data-fw="manual">全手動</button>
+          </div>
         </div>
 
-        <span class="field-label">畫面畫質</span>
-        <div class="segmented" id="quality-group">
-          <button type="button" class="seg-btn" data-quality="smooth">流暢（省電）</button>
-          <button type="button" class="seg-btn active" data-quality="high">高畫質</button>
-          <button type="button" class="seg-btn" data-quality="ultra">極致光影</button>
+        <div class="cta-row">
+          <button type="button" class="primary-btn" id="btn-start-match">第一人稱開賽</button>
+          <button type="button" class="secondary-btn" id="btn-resume" style="display:none;">繼續</button>
+        </div>
+      </section>
+
+      <!-- TAB 2: TRAINING DRILLS -->
+      <section class="tab-panel" id="tab-drills" style="display:none;">
+        <div class="sec-label"><span>專項特訓場</span><span>挑戰最高連擊</span></div>
+        <div class="card-grid three" id="drill-grid"></div>
+        <div class="cta-row" style="grid-template-columns:1fr;">
+          <button type="button" class="primary-btn" id="btn-start-drill">進入特訓球場</button>
+        </div>
+      </section>
+
+      <!-- TAB 3: GEAR & ARENA -->
+      <section class="tab-panel" id="tab-gear" style="display:none;">
+        <div class="sec-label"><span>球拍手感</span><span>外觀與物理同步改變</span></div>
+        <div class="card-grid three" id="racket-grid"></div>
+
+        <div class="sec-label"><span>拍線磅數（高磅數更精準清脆，低磅數甜區更大）</span></div>
+        <div class="slider-row">
+          <span style="font-size:11px;color:#94a3b8;">22</span>
+          <input type="range" id="tension-slider" min="22" max="32" step="1" value="26" />
+          <span style="font-size:11px;color:#94a3b8;">32</span>
+          <span class="slider-val" id="tension-val">26 lbs</span>
         </div>
 
-        <!-- AI Panel -->
-        <div id="panel-ai">
-          <span class="field-label">對手強度</span>
-          <div class="segmented" id="diff-group">
-            <button type="button" class="seg-btn" data-diff="club">業餘</button>
-            <button type="button" class="seg-btn active" data-diff="pro">專業</button>
-            <button type="button" class="seg-btn" data-diff="champ">錦標賽</button>
-          </div>
+        <div class="sec-label"><span>賽事場館主題</span><span>即時切換光影與殘響</span></div>
+        <div class="card-grid three" id="arena-grid"></div>
 
-          <div class="keys-compact">
-            <strong>鍵位：</strong>WASD 移動 · <strong>J</strong> 高遠 · <strong>K</strong> 吊球 · <strong>U</strong> 平抽 · <strong>I</strong> 挑球 · <strong>O</strong> 搓網 · <strong>H</strong> 假推 · <strong>Space</strong> 殺球/發球 · <strong>Shift</strong> 跨步 · <strong>V</strong> 切換視角
-          </div>
-
-          <div class="start-row">
-            <button type="button" class="primary-btn" id="btn-start">標準視角開賽</button>
-            <button type="button" class="primary-btn fp-btn" id="btn-start-fp">第一人稱開賽</button>
-          </div>
-          <button type="button" class="secondary-btn" id="btn-resume" style="display:none;">繼續目前比賽</button>
+        <div class="sec-label"><span>渲染畫質</span><span>含 Bloom 與體積光</span></div>
+        <div class="seg-row" id="quality-group">
+          <button type="button" class="seg-btn" data-q="smooth">流暢省電</button>
+          <button type="button" class="seg-btn active" data-q="high">高畫質</button>
+          <button type="button" class="seg-btn" data-q="ultra">極致光影</button>
         </div>
 
-        <!-- PvP Panel -->
-        <div id="panel-pvp" style="display:none;">
-          <div class="pvp-status-box">
-            <span id="pvp-server-stats">正在讀取線上大廳狀態…</span>
-            <strong id="pvp-conn-state">待命</strong>
-          </div>
-
-          <span class="field-label">選手代號</span>
-          <input type="text" class="text-input" id="pvp-name" maxlength="12" value="PLAYER" placeholder="輸入你的名稱" style="margin-bottom:12px;" />
-
-          <button type="button" class="primary-btn pvp" id="btn-pvp-quick">快速隨機匹配</button>
-
-          <div style="margin-top:14px;">
-            <span class="field-label">或使用房間碼與好友對戰</span>
-            <div class="room-row">
-              <input type="text" class="text-input" id="pvp-room-code" maxlength="6" placeholder="輸入或產生房號（如 BMT8）" style="text-transform:uppercase;" />
-              <button type="button" class="seg-btn" id="btn-pvp-room" style="padding:0 16px;white-space:nowrap;">進入 / 開房</button>
-            </div>
-          </div>
-
-          <button type="button" class="secondary-btn" id="btn-pvp-cancel" style="display:none;border-color:#ef4444;color:#f87171;">取消匹配</button>
+        <div class="toggle-line">
+          <span>落點預測光環（幫助手機判斷深度）</span>
+          <button type="button" class="seg-btn active" id="btn-toggle-ring" style="width:74px;">開啟</button>
         </div>
-      </div>
+      </section>
+
+      <!-- TAB 4: ONLINE PVP -->
+      <section class="tab-panel" id="tab-pvp" style="display:none;">
+        <div class="pvp-status">
+          <span id="pvp-stats">正在讀取大廳狀態…</span>
+          <strong id="pvp-state">待命</strong>
+        </div>
+        <div class="sec-label"><span>選手代號</span></div>
+        <input type="text" class="text-input" id="pvp-name" maxlength="12" value="PLAYER" placeholder="輸入選手名稱" style="margin-bottom:10px;" />
+        <button type="button" class="primary-btn pvp" id="btn-pvp-quick">快速隨機匹配</button>
+        <div class="sec-label" style="margin-top:12px;"><span>私人房號對戰</span></div>
+        <div class="cta-row" style="margin-top:0;">
+          <input type="text" class="text-input" id="pvp-room" maxlength="6" placeholder="輸入或自動產生房號" style="text-transform:uppercase;" />
+          <button type="button" class="secondary-btn" id="btn-pvp-room">進入 / 開房</button>
+        </div>
+        <button type="button" class="secondary-btn" id="btn-pvp-cancel" style="display:none;width:100%;margin-top:8px;color:#f87171;border-color:#ef4444;">取消匹配</button>
+      </section>
     </div>
-  </div>
+  </main>
 
-  <!-- Match Over Overlay -->
-  <div class="overlay hidden" id="result-overlay">
-    <div class="modal-card">
-      <div class="modal-hero" id="result-hero">
-        <span class="modal-kicker">MATCH RESULT · GRAND COURT</span>
-        <h1 id="result-title">比賽勝利！</h1>
-        <p id="result-sub">你以 2 - 0 拿下本場錦標賽勝利。</p>
+  <!-- Match Result / Drill Summary + Shot Heatmap -->
+  <div class="overlay centered hidden" id="result-overlay">
+    <div class="result-card">
+      <h2 class="result-title" id="res-title">比賽勝利！</h2>
+      <p class="result-sub" id="res-sub">2 - 0 擊敗對手</p>
+      <div class="heatmap-wrap">
+        <canvas id="heatmap-canvas" width="236" height="320"></canvas>
       </div>
-      <div class="modal-body">
-        <div class="stats-grid">
-          <div class="stat-box">
-            <div class="stat-val" id="stat-peak">0</div>
-            <div class="stat-lbl">最高球速 (km/h)</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val" id="stat-rally">0</div>
-            <div class="stat-lbl">最長來回拍數</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val" id="stat-smashes">0</div>
-            <div class="stat-lbl">成功殺球</div>
-          </div>
-        </div>
+      <div class="stats-row">
+        <div class="stat-tile"><strong id="st-peak">0</strong><span>最高球速</span></div>
+        <div class="stat-tile"><strong id="st-rally">0</strong><span>最長回合</span></div>
+        <div class="stat-tile"><strong id="st-smash">0</strong><span>重殺次數</span></div>
+        <div class="stat-tile"><strong id="st-perf">0</strong><span>完美甜區</span></div>
+      </div>
+      <div class="cta-row">
         <button type="button" class="primary-btn" id="btn-rematch">再戰一場</button>
-        <button type="button" class="secondary-btn" id="btn-back-menu">返回主選單</button>
+        <button type="button" class="secondary-btn" id="btn-to-menu">回大廳</button>
       </div>
     </div>
   </div>
 
-  <script src="js/audio.js"></script>
-  <script src="js/textures.js"></script>
-  <script src="js/models.js"></script>
-  <script src="js/fp-anim.js"></script>
-  <script src="js/game.js"></script>
+  <script type="module" src="./src/main.js"></script>
 </body>
 </html>
